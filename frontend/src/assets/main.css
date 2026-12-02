@@ -1,19 +1,127 @@
-@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
-@import url(https://fonts.googleapis.com/css?family=Playfair+Display:regular,500,600,700,800,900,italic,500italic,600italic,700italic,800italic,900italic);
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap");
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
+@import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+@plugin "daisyui" {
+  themes: false;
+  exclude: scrollbar, rootscrollgutter;
+}
+
+@plugin "daisyui/theme" {
+  name: "planszowo";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #fffefb;
+  --color-base-200: #f3f7f2;
+  --color-base-300: #dce8dd;
+  --color-base-content: #183d31;
+  --color-primary: #14674f;
+  --color-primary-content: #ffffff;
+  --color-secondary: #b9dbc8;
+  --color-secondary-content: #173c30;
+  --color-accent: #2f805e;
+  --color-accent-content: #ffffff;
+  --color-neutral: #173c30;
+  --color-neutral-content: #fffefb;
+  --color-info: #327a93;
+  --color-info-content: #ffffff;
+  --color-success: #177c52;
+  --color-success-content: #ffffff;
+  --color-warning: #a26416;
+  --color-warning-content: #ffffff;
+  --color-error: #b93838;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 9999px;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
 :root {
-  --nv-min-width: 400px;
-  --nv-spacing: 1.15rem;
-  --nv-message-size: 1.1rem;
-  --nv-title-size: 10.2rem;
-  --nv-icon-size: 1.5rem;
-  --nv-radius: 8px;
+  --store-forest: #173c30;
+  --store-primary: #14674f;
+  --store-primary-hover: #0e543f;
+  --store-mint: #e7f3eb;
+  --store-mint-soft: #f3f7f2;
+  --store-surface: #fffefb;
+  --store-border: #dce8dd;
+  --store-text: #29463a;
+  --store-text-muted: #64796d;
+  --store-accent: #2f805e;
+  --store-radius: 1.25rem;
+  --store-z-sticky: 30;
+  --store-z-dropdown: 40;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--store-surface);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--store-text);
+  background: var(--store-surface);
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--store-forest);
+  font-family: "Rubik", sans-serif;
+  line-height: 1.15;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #2f805e;
+  outline-offset: 3px;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+html.language-fade-out body{animation:language-fade-out .11s ease forwards}
+html.language-fade-in body{animation:language-fade-in .24s ease both}
+@keyframes language-fade-out{to{opacity:.52;filter:blur(.35px)}}
+@keyframes language-fade-in{from{opacity:.52;filter:blur(.35px)}to{opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){html.language-fade-out body,html.language-fade-in body{animation:none}}

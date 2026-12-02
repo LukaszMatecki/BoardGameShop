@@ -1,18 +1,19 @@
 <script setup>
-import { ref, onMounted, watch, computed } from "vue"
+import { ref, onMounted, watch, computed, nextTick } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import api from "@/services/axios.js"
 import { handleErrors } from "../../../errors/ErrorHandler.js"
 import ErrorCard from "../../../errors/ErrorCard.vue"
 import { useAlerts } from "@/components/alerts/useAlerts.js"
 import { addToCart } from "@/components/Cart/cartLogic.js"
+import { language } from "@/i18n.js"
 
-const currentTab = ref("Description")
 const route = useRoute()
 const router = useRouter()
 const { showAlert } = useAlerts()
 
 const product = ref(null)
+const currentTab = ref("Description")
 const isLoading = ref(false)
 const fetchError = ref(null)
 const isInWishlist = ref(false)
@@ -38,6 +39,26 @@ const stockClass = computed(() => {
   return "stock-empty"
 })
 
+const ratingValue = (value) => Math.max(0, Math.min(5, Number(value) || 0))
+const ratingFill = (value) => ratingValue(value) * 20 + "%"
+const starFillPercent = (value, star) => Math.round(Math.max(0, Math.min(1, ratingValue(value) - star + 1)) * 100)
+const formatRating = (value) => ratingValue(value).toLocaleString(language.value==="pl"?"pl-PL":"en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const reviewCountLabel=(count)=>{const n=Math.max(0,Number(count)||0);if(!n)return "";if(language.value==="en")return n+(n===1?" review":" reviews");if(n===1)return "1 opinia";const d=n%10,d2=n%100;return d>=2&&d<=4&&(d2<12||d2>14)?n+" opinie":n+" opinii"}
+const starLabel = (star) => language.value === "en" ? "Choose a rating of " + star + " out of 5" : "Wybierz ocenę " + star + " na 5"
+const reviewRatingLabel = (review) => language.value === "en" ? "Rating " + review.ocena + " out of 5" : "Ocena " + review.ocena + " na 5"
+const ratingAriaLabel = (item) => Number(item?.liczbaOpinii) > 0
+  ? (language.value === "en" ? "Rating " + formatRating(item.sredniaOcena) + " out of 5" : "Ocena " + formatRating(item.sredniaOcena) + " na 5")
+  : (language.value === "en" ? "This game has no ratings yet" : "Ta gra nie ma jeszcze ocen")
+const stockLabel = () => Number(product.value?.stanMagazynowy) > 0
+  ? (language.value === "en" ? Number(product.value.stanMagazynowy) + " in stock" : Number(product.value.stanMagazynowy) + " szt. w magazynie")
+  : (language.value === "en" ? "Temporarily unavailable" : "Chwilowo niedostępna")
+const formatReleaseDate = (value) => {
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + "T00:00:00" : value)
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat(language.value==="pl"?"pl-PL":"en-GB", { year: "numeric", month: "long", day: "numeric" }).format(date)
+}
+
 const loadProduct = async (idFromRoute = null) => {
   window.scrollTo(0, 0)
   isLoading.value = true
@@ -59,9 +80,16 @@ const loadProduct = async (idFromRoute = null) => {
 
     product.value = response.data
 
-    // Filtrowanie powiązanych produktów dla zwykłego użytkownika
-    if (product.value.relatedProducts && !isAdmin.value) {
-       product.value.relatedProducts = product.value.relatedProducts.filter(p => !p.czyUkryty)
+    const related = Array.isArray(product.value.relatedProducts) ? product.value.relatedProducts : []
+    const visibleRelated = isAdmin.value ? related : related.filter((item) => !item.czyUkryty)
+    if (visibleRelated.length) product.value.relatedProducts = visibleRelated
+    else {
+      try {
+        const all = await api.get("products")
+        const candidates = (Array.isArray(all.data) ? all.data : []).filter((item) => item.idProduktu !== product.value.idProduktu && (isAdmin.value || !item.czyUkryty))
+        for (let i=candidates.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [candidates[i],candidates[j]]=[candidates[j],candidates[i]] }
+        product.value.relatedProducts = candidates.slice(0,4)
+      } catch { product.value.relatedProducts = [] }
     }
 
     const token = localStorage.getItem("token")
@@ -95,7 +123,7 @@ const toggleWishlist = async () => {
   if (!token) {
     showAlert({
       type: "error",
-      message: "Please log in to add products to your wishlist.",
+      message: "Zaloguj się, aby dodać grę do ulubionych.",
       position: "top-right",
     })
     return
@@ -159,9 +187,15 @@ const setRating = (star) => {
   reviewForm.value.rating = star
 }
 
+const showReviews = async () => {
+  currentTab.value = "Reviews"
+  await nextTick()
+  document.getElementById("product-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" })
+}
+
 const submitReview = async () => {
   if (!reviewForm.value.comment.trim()) {
-    showAlert({ type: "error", message: "Comment cannot be empty.", position: "top-right" })
+    showAlert({ type: "error", message: "Wpisz treść opinii.", position: "top-right" })
     return
   }
 
@@ -173,12 +207,12 @@ const submitReview = async () => {
       komentarz: reviewForm.value.comment,
     })
     
-    showAlert({ type: "success", message: "Review added successfully!", position: "top-right" })
+    showAlert({ type: "success", message: "Dodano opinię.", position: "top-right" })
     reviewForm.value.comment = ""
     reviewForm.value.rating = 5
     await loadProduct() 
   } catch (error) {
-    showAlert({ type: "error", message: "Failed to submit review.", position: "top-right" })
+    showAlert({ type: "error", message: "Nie udało się dodać opinii.", position: "top-right" })
   } finally {
     isSubmittingReview.value = false
   }
@@ -227,24 +261,20 @@ const submitReview = async () => {
                 </h1>
                 <div class="availability-badge" :class="stockClass">
                   <i class="fa-solid fa-layer-group"></i>
-                  Dostępność: {{ product.stanMagazynowy }}
+                  {{ $t("Availability") }}: {{ product.stanMagazynowy }}
                 </div>
               </div>
 
-              <div class="rating">
-                <div class="stars-container">
-                  <span
-                    v-for="i in 5"
-                    :key="i"
-                    class="star"
-                    :class="{ filled: i <= Math.round(product.sredniaOcena) }"
-                  >
-                    ★
-                  </span>
+              <div class="product-rating-summary">
+                <div class="rating-stars" role="img" :aria-label="ratingAriaLabel(product)">
+                  <span v-for="star in 5" :key="star" class="rating-star">
+                      <span class="rating-star-base" aria-hidden="true">☆</span>
+                      <span class="rating-star-fill" :style="{ clipPath: 'inset(0 ' + (100 - starFillPercent(product.sredniaOcena, star)) + '% 0 0)' }" aria-hidden="true">★</span>
+                    </span>
                 </div>
-                <span class="count">({{ product.liczbaOpinii }} reviews)</span>
+                <strong v-if="Number(product.liczbaOpinii) > 0" class="rating-value">{{ formatRating(product.sredniaOcena) }}</strong>
+                <button v-if="Number(product.liczbaOpinii)>0" class="rating-link" type="button" @click="showReviews">{{ reviewCountLabel(product.liczbaOpinii) }}</button>
               </div>
-
               <div class="price-box">
                 <template v-if="product.promocjaWProc && Number(product.promocjaWProc) > 0">
                   <span class="old-price-detail">{{ product.cena.toFixed(2) }} PLN</span>
@@ -258,20 +288,15 @@ const submitReview = async () => {
                 </template>
               </div>
 
-              <p class="product-description">
-                {{
-                  product.opis || "No description available for this product."
-                }}
-              </p>
 
               <div class="product-actions">
                 <button class="cart-btn" v-on:click="handleAdd" :disabled="product.stanMagazynowy === 0 || product.czyUkryty">
-                  <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                  <i class="fa-solid fa-cart-shopping"></i> Dodaj do koszyka
                 </button>
                 <button
                   class="icon-btn"
                   :title="
-                    isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'
+                    isInWishlist ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'
                   "
                   @click="toggleWishlist"
                   :disabled="isWishlistActionLoading"
@@ -293,8 +318,7 @@ const submitReview = async () => {
                       v-for="(cat, index) in product.kategorie"
                       :key="cat.idKategorii"
                     >
-                      {{ cat.nazwaKategorii
-                      }}{{ index < product.kategorie.length - 1 ? ", " : "" }}
+                      {{ $t(cat.nazwaKategorii) }}{{ index < product.kategorie.length - 1 ? ", " : "" }}
                     </span>
                   </span>
                 </div>
@@ -310,7 +334,7 @@ const submitReview = async () => {
                       v-for="tag in product.tagi"
                       :key="tag.idTagu"
                     >
-                      {{ tag.nazwaTagu }}
+                      {{ $t(tag.nazwaTagu) }}
                     </span>
                   </div>
                 </div>
@@ -318,104 +342,128 @@ const submitReview = async () => {
             </div>
           </section>
 
-          <section class="product-tabs">
-            <nav class="tabs-navigation">
-              <button
-                v-for="tab in ['Description', 'Additional Info', 'Reviews']"
-                :key="tab"
-                :class="['tab-link', { active: currentTab === tab }]"
-                @click="currentTab = tab"
-              >
-                {{ tab }}
+          <nav id="product-tabs" class="tabs-navigation" role="tablist" aria-label="Informacje o grze">
+            <button id="description-tab" class="tab-link" type="button" role="tab" aria-controls="description-panel" :aria-selected="currentTab === 'Description'" :class="{ active: currentTab === 'Description' }" @click="currentTab = 'Description'">Description</button>
+            <button id="additional-tab" class="tab-link" type="button" role="tab" aria-controls="additional-panel" :aria-selected="currentTab === 'Additional Info'" :class="{ active: currentTab === 'Additional Info' }" @click="currentTab = 'Additional Info'">Additional Info</button>
+            <button id="reviews-tab" class="tab-link" type="button" role="tab" aria-controls="product-reviews" :aria-selected="currentTab === 'Reviews'" :class="{ active: currentTab === 'Reviews' }" @click="currentTab = 'Reviews'">Reviews</button>
+          </nav>
+          <section v-if="currentTab !== 'Reviews'" class="product-information" aria-label="Informacje o grze">
+            <article v-if="currentTab === 'Description'" id="description-panel" role="tabpanel" aria-labelledby="description-tab" class="information-card description-card">
+              <p class="section-kicker">Poznaj grę</p>
+              <h2 class="information-title">Description</h2>
+              <p class="information-description">{{ product.opis?.trim() || $t("Description has not been added yet.") }}</p>
+            </article>
+
+            <article v-if="currentTab === 'Additional Info'" id="additional-panel" role="tabpanel" aria-labelledby="additional-tab" class="information-card specifications-card">
+              <p class="section-kicker">W skrócie</p>
+              <h2 class="information-title">Additional Info</h2>
+              <dl class="product-specs">
+                <div class="spec-row">
+                  <dt>Projektant</dt>
+                  <dd>{{ [product.autorImie, product.autorNazwisko].filter(Boolean).join(" ") || "Brak danych" }}</dd>
+                </div>
+                <div v-if="product.dataWydania" class="spec-row">
+                  <dt>Data wydania</dt>
+                  <dd>{{ formatReleaseDate(product.dataWydania) }}</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Dostępność</dt>
+                  <dd>{{ stockLabel() }}</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Kategorie</dt>
+                  <dd>{{ product.kategorie?.map((category) => $t(category.nazwaKategorii)).join(", ") || "Brak przypisanych kategorii" }}</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Tagi</dt>
+                  <dd class="spec-tags">
+                    <span v-for="tag in product.tagi || []" :key="tag.idTagu" class="tag">{{ $t(tag.nazwaTagu) }}</span>
+                    <span v-if="!product.tagi?.length">Brak tagów</span>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          </section>
+
+          <section v-if="currentTab === 'Reviews'" id="product-reviews" role="tabpanel" aria-labelledby="reviews-tab" class="product-reviews">
+            <div class="reviews-heading">
+              <div>
+                <p class="section-kicker">Głosy graczy</p>
+                <h2 class="information-title">Reviews</h2>
+              </div>
+              <div class="review-summary">
+                <div class="rating-stars" role="img" :aria-label="ratingAriaLabel(product)">
+                  <span v-for="star in 5" :key="star" class="rating-star">
+                      <span class="rating-star-base" aria-hidden="true">☆</span>
+                      <span class="rating-star-fill" :style="{ clipPath: 'inset(0 ' + (100 - starFillPercent(product.sredniaOcena, star)) + '% 0 0)' }" aria-hidden="true">★</span>
+                    </span>
+                </div>
+                <strong v-if="Number(product.liczbaOpinii) > 0">{{ formatRating(product.sredniaOcena) }} / 5</strong>
+                <span v-if="Number(product.liczbaOpinii)>0">{{ reviewCountLabel(product.liczbaOpinii) }}</span>
+              </div>
+            </div>
+
+            <div v-if="isUserLoggedIn" class="add-review-section">
+              <h3 class="add-review-title">Dodaj swoją opinię</h3>
+              <div class="rating-select">
+                <span class="info-label">Twoja ocena</span>
+                <div class="stars-clickable" role="group" aria-label="Wybierz ocenę od 1 do 5">
+                  <button
+                    v-for="star in 5"
+                    :key="star"
+                    type="button"
+                    class="star-btn"
+                    :class="{ filled: star <= reviewForm.rating }"
+                    :aria-label="starLabel(star)"
+                    :aria-pressed="reviewForm.rating === star"
+                    @click="setRating(star)"
+                  >{{ star <= reviewForm.rating ? "★" : "☆" }}</button>
+                </div>
+                <span class="selected-rating">{{ reviewForm.rating }}/5</span>
+              </div>
+              <textarea
+                v-model="reviewForm.comment"
+                class="review-textarea"
+                placeholder="Napisz, co sądzisz o tej grze…"
+                rows="4"
+              ></textarea>
+              <button class="cart-btn review-submit" type="button" @click="submitReview" :disabled="isSubmittingReview">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                {{ isSubmittingReview ? "Wysyłanie…" : "Dodaj opinię" }}
               </button>
-            </nav>
+            </div>
 
-            <div class="tab-content card-container">
-              <div v-if="currentTab === 'Description'" class="fade-in">
-                <h3 class="tab-heading">{{ product.nazwaProduktu }}</h3>
-                <p class="tab-text">{{ product.opis || "No description." }}</p>
-              </div>
+            <div v-else class="login-prompt">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span>Zaloguj się, aby dodać ocenę i opinię.</span>
+              <router-link to="/login">Zaloguj się</router-link>
+            </div>
 
-              <div v-if="currentTab === 'Additional Info'" class="fade-in">
-                <ul class="info-list">
-                  <li>
-                    <span class="info-label">Designer:</span>
-                    <span class="info-value"
-                      >{{ product.autorImie }} {{ product.autorNazwisko }}</span
-                    >
-                  </li>
-                  <li v-if="product.dataWydania">
-                    <span class="info-label">Release date:</span>
-                    <span class="info-value">{{ product.dataWydania }}</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div v-if="currentTab === 'Reviews'" class="fade-in">
-                
-                <div v-if="isUserLoggedIn" class="add-review-section">
-                  <h4 class="add-review-title">Write a Review</h4>
-                  <div class="rating-select">
-                    <span class="info-label">Your Rating:</span>
-                    <div class="stars-clickable">
-                      <span 
-                        v-for="star in 5" 
-                        :key="star" 
-                        class="star-btn"
-                        :class="{ filled: star <= reviewForm.rating }"
-                        @click="setRating(star)"
-                      >★</span>
+            <div v-if="product.opinie?.length" class="reviews-list">
+              <article v-for="review in product.opinie" :key="review.idOpinii" class="review-item">
+                <div class="review-header">
+                  <div class="reviewer-avatar">{{ review.uzytkownikLogin?.charAt(0)?.toUpperCase() || "G" }}</div>
+                  <div class="reviewer-details">
+                    <strong class="user-login">{{ review.uzytkownikLogin || "Gracz" }}</strong>
+                    <div class="review-stars" :aria-label="reviewRatingLabel(review)">
+                      <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= review.ocena }" aria-hidden="true">{{ n <= review.ocena ? "★" : "☆" }}</span>
+                      <span class="review-rating-number">{{ review.ocena }}/5</span>
                     </div>
                   </div>
-                  <textarea 
-                    v-model="reviewForm.comment" 
-                    class="review-textarea" 
-                    placeholder="Share your thoughts about this product..."
-                    rows="4"
-                  ></textarea>
-                  <button 
-                    class="cart-btn" 
-                    style="margin-top: 1rem;" 
-                    @click="submitReview" 
-                    :disabled="isSubmittingReview"
-                  >
-                    <i class="fa-solid fa-paper-plane"></i> {{ isSubmittingReview ? 'Submitting...' : 'Submit Review' }}
-                  </button>
-                  <hr class="review-divider" />
+                  <time class="review-date" :datetime="review.dataWystawienia">{{ new Date(review.dataWystawienia).toLocaleDateString(language.value === "pl" ? "pl-PL" : "en-GB") }}</time>
                 </div>
-                
-                <div v-else class="login-prompt">
-                  <i class="fa-solid fa-circle-info"></i> Please log in to write a review.
-                  <hr class="review-divider" />
-                </div>
-                <div v-if="product.opinie && product.opinie.length > 0" class="reviews-list">
-                  <div v-for="review in product.opinie" :key="review.idOpinii" class="review-item">
-                    <div class="review-header">
-                      <div class="reviewer-avatar">{{ review.uzytkownikLogin.charAt(0).toUpperCase() }}</div>
-                      <div class="reviewer-details">
-                        <strong class="user-login">{{ review.uzytkownikLogin }}</strong>
-                        <div class="review-stars">
-                          <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= review.ocena }">★</span>
-                        </div>
-                      </div>
-                      <span class="review-date">{{ new Date(review.dataWystawienia).toLocaleDateString() }}</span>
-                    </div>
-                    <p class="review-comment">{{ review.komentarz }}</p>
-                  </div>
-                </div>
-
-                <div v-else class="empty-state">
-                  <div class="empty-icon-wrap"><i class="fa-regular fa-comment-dots"></i></div>
-                  <h3>No reviews</h3>
-                  <p>No reviews yet. Be the first to rate this product!</p>
-                </div>
+                <p class="review-comment">{{ review.komentarz }}</p>
+              </article>
+            </div>
+            <div v-else class="empty-state review-empty">
+              <div class="empty-review-stars" role="img" :aria-label="language === 'en' ? 'No ratings' : 'Brak ocen'">
+                <span v-for="star in 5" :key="star" aria-hidden="true">☆</span>
               </div>
             </div>
           </section>
-
           <section class="related-products">
             <div class="section-header">
-              <h2 class="section-title">Related Products</h2>
+              <h2 class="section-title">Podobne gry</h2>
               <div class="title-underline"></div>
             </div>
 
@@ -458,14 +506,11 @@ const submitReview = async () => {
                         </span>
                       </h3>
                     </router-link>
-                    <div class="related-stars">
-                      <span
-                        v-for="i in 5"
-                        :key="i"
-                        class="star"
-                        :class="{ filled: i <= Math.round(rel.sredniaOcena) }"
-                        >★</span
-                      >
+                    <div class="rating-stars related-rating-stars" role="img" :aria-label="ratingAriaLabel(rel)">
+                      <span v-for="star in 5" :key="star" class="rating-star">
+                      <span class="rating-star-base" aria-hidden="true">☆</span>
+                      <span class="rating-star-fill" :style="{ clipPath: 'inset(0 ' + (100 - starFillPercent(rel.sredniaOcena, star)) + '% 0 0)' }" aria-hidden="true">★</span>
+                    </span>
                     </div>
                   </div>
                   <div class="card-footer">
@@ -515,8 +560,8 @@ const submitReview = async () => {
 }
 
 .product-page {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fbfbfe;
+  font-family: "Nunito Sans", sans-serif;
+  background-color: #f8fcfa;
   color: #150e24;
   padding: 10rem 0 13rem 0;
 }
@@ -550,13 +595,13 @@ const submitReview = async () => {
   justify-content: center;
   gap: 1rem;
   font-size: 1.1rem;
-  color: #7d4cd4;
+  color: #237a61;
   padding: 8rem 0;
   font-weight: 600;
 }
 
 .status-message.loading i {
-  font-size: 2.2rem;
+  font-size: 1.1rem;
 }
 
 .product-main {
@@ -567,8 +612,8 @@ const submitReview = async () => {
   background: #ffffff;
   padding: 3rem;
   border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(21, 24, 117, 0.04);
-  border: 1px solid #f0eefa;
+  box-shadow: 0 10px 40px rgba(23, 68, 58, 0.04);
+  border: 1px solid #edf7f2;
 }
 
 .product-gallery {
@@ -580,7 +625,7 @@ const submitReview = async () => {
 .main-image-placeholder {
   width: 320px;
   height: 480px;
-  background-color: #f8f9fc;
+  background-color: #f4f8f5;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -616,7 +661,7 @@ const submitReview = async () => {
 }
 
 .product-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.1rem;
   font-weight: 800;
   margin: 0;
@@ -671,7 +716,7 @@ const submitReview = async () => {
   border: 1px solid #ffcdd2;
 }
 
-.rating {
+.product-rating-summary {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -681,7 +726,7 @@ const submitReview = async () => {
 .stars-container,
 .review-stars,
 .related-stars {
-  color: #eae8f5;
+  color: #dfede6;
   font-size: 1rem;
   display: flex;
   gap: 3px;
@@ -692,7 +737,7 @@ const submitReview = async () => {
 }
 
 .count {
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 500;
   font-size: 0.9rem;
 }
@@ -703,12 +748,12 @@ const submitReview = async () => {
   align-items: baseline;
   gap: 0.4rem;
   padding-bottom: 0.8rem;
-  border-bottom: 2px solid #f0eefa;
+  border-bottom: 2px solid #edf7f2;
   width: max-content;
 }
 
 .old-price-detail {
-  color: #9096b2;
+  color: #899b91;
   text-decoration: line-through;
   font-size: 1.2rem;
   font-weight: 500;
@@ -716,23 +761,23 @@ const submitReview = async () => {
 }
 
 .current-price.discounted {
-  color: #fb2e86;
+  color: #14674f;
 }
 
 .current-price {
-  color: #151875;
+  color: #17443a;
   font-size: 1.6rem;
   font-weight: 800;
 }
 
 .currency {
   font-size: 1rem;
-  color: #7d4cd4;
+  color: #237a61;
   font-weight: 700;
 }
 
 .product-description {
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 1rem;
   line-height: 1.8;
   margin: 0 0 2.5rem 0;
@@ -746,7 +791,7 @@ const submitReview = async () => {
 }
 
 .cart-btn {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 1rem 2.2rem;
@@ -758,23 +803,23 @@ const submitReview = async () => {
   align-items: center;
   gap: 0.8rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 15px rgba(22, 118, 95, 0.2);
 }
 
 .cart-btn:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(63, 80, 158, 0.3);
+  box-shadow: 0 6px 20px rgba(22, 118, 95, 0.3);
 }
 
 .cart-btn:disabled {
-  background-color: #c2c6e2;
+  background-color: #d0e0d8;
   cursor: not-allowed;
   box-shadow: none;
 }
 
 .icon-btn .fa-solid.fa-heart {
-  color: #fb2e86;
+  color: #14674f;
 }
 
 .icon-btn {
@@ -782,8 +827,8 @@ const submitReview = async () => {
   height: 48px;
   border-radius: 10px;
   background-color: #ffffff;
-  border: 1px solid #eae8f5;
-  color: #3f509e;
+  border: 1px solid #dfede6;
+  color: #16765f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -793,14 +838,14 @@ const submitReview = async () => {
 }
 
 .icon-btn:hover {
-  background-color: #f3f0ff;
-  color: #7d4cd4;
-  border-color: #d5ccf8;
+  background-color: #eaf7f1;
+  color: #237a61;
+  border-color: #cce8da;
   transform: translateY(-3px);
 }
 
 .meta-info {
-  border-top: 1px dashed #eae8f5;
+  border-top: 1px dashed #dfede6;
   padding-top: 2rem;
   display: flex;
   flex-direction: column;
@@ -815,14 +860,14 @@ const submitReview = async () => {
 }
 
 .meta-row strong {
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   min-width: 90px;
   padding-top: 0.2rem;
 }
 
 .meta-text {
-  color: #4a405c;
+  color: #4a5d54;
   font-weight: 500;
   padding-top: 0.2rem;
 }
@@ -835,8 +880,8 @@ const submitReview = async () => {
 
 .tag {
   background-color: #ffffff;
-  border: 1px solid #d5ccf8;
-  color: #7d4cd4;
+  border: 1px solid #cce8da;
+  color: #237a61;
   font-size: 0.75rem;
   padding: 0.3rem 0.8rem;
   border-radius: 50px;
@@ -845,7 +890,7 @@ const submitReview = async () => {
 }
 
 .tag:hover {
-  background-color: #7d4cd4;
+  background-color: #237a61;
   color: #ffffff;
 }
 
@@ -865,7 +910,7 @@ const submitReview = async () => {
   border: none;
   font-size: 1rem;
   font-weight: 600;
-  color: #8a8fb9;
+  color: #637a70;
   cursor: pointer;
   padding: 0.8rem 2rem;
   border-radius: 50px;
@@ -874,33 +919,33 @@ const submitReview = async () => {
 }
 
 .tab-link:hover {
-  color: #151875;
-  background: #f8f9fc;
+  color: #17443a;
+  background: #f4f8f5;
 }
 
 .tab-link.active {
   color: #ffffff;
-  background: #151875;
-  box-shadow: 0 4px 15px rgba(21, 24, 117, 0.2);
+  background: #17443a;
+  box-shadow: 0 4px 15px rgba(23, 68, 58, 0.2);
 }
 
 .card-container {
   background: #ffffff;
   padding: 3rem;
   border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(21, 24, 117, 0.04);
-  border: 1px solid #f0eefa;
+  box-shadow: 0 10px 40px rgba(23, 68, 58, 0.04);
+  border: 1px solid #edf7f2;
 }
 
 .tab-heading {
-  color: #151875;
+  color: #17443a;
   font-size: 1.4rem;
   margin: 0 0 1.2rem 0;
   font-weight: 700;
 }
 
 .tab-text {
-  color: #4a405c;
+  color: #4a5d54;
   line-height: 1.8;
   margin: 0;
   font-size: 1rem;
@@ -919,7 +964,7 @@ const submitReview = async () => {
   display: flex;
   align-items: center;
   padding-bottom: 1rem;
-  border-bottom: 1px dashed #eae8f5;
+  border-bottom: 1px dashed #dfede6;
 }
 
 .info-list li:last-child {
@@ -928,14 +973,14 @@ const submitReview = async () => {
 }
 
 .info-label {
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   min-width: 150px;
   font-size: 1rem;
 }
 
 .info-value {
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 1rem;
 }
 
@@ -947,9 +992,9 @@ const submitReview = async () => {
 
 .review-item {
   padding: 1.5rem;
-  background: #fbfbfe;
+  background: #f8fcfa;
   border-radius: 16px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .review-header {
@@ -963,7 +1008,7 @@ const submitReview = async () => {
 .reviewer-avatar {
   width: 40px;
   height: 40px;
-  background: #3f509e;
+  background: #16765f;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -980,34 +1025,34 @@ const submitReview = async () => {
 }
 
 .user-login {
-  color: #151875;
+  color: #17443a;
   font-size: 1rem;
   font-weight: 700;
 }
 
 .review-date {
   font-size: 0.85rem;
-  color: #8a8fb9;
+  color: #637a70;
   margin-left: auto;
   font-weight: 500;
 }
 
 .review-comment {
-  color: #4a405c;
+  color: #4a5d54;
   line-height: 1.7;
   margin: 0;
   font-size: 1rem;
 }
 
 .add-review-section {
-  background: #f8f9fc;
+  background: #f4f8f5;
   padding: 1.5rem;
   border-radius: 12px;
   margin-bottom: 2rem;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 .add-review-title {
-  color: #151875;
+  color: #17443a;
   font-size: 1.2rem;
   margin: 0 0 1rem 0;
 }
@@ -1024,7 +1069,7 @@ const submitReview = async () => {
   cursor: pointer;
 }
 .star-btn {
-  color: #eae8f5;
+  color: #dfede6;
   transition: color 0.2s;
 }
 .star-btn.filled, .star-btn:hover {
@@ -1040,15 +1085,15 @@ const submitReview = async () => {
   outline: none;
 }
 .review-textarea:focus {
-  border-color: #3f509e;
+  border-color: #16765f;
 }
 .review-divider {
   border: none;
-  border-top: 1px dashed #eae8f5;
+  border-top: 1px dashed #dfede6;
   margin: 2rem 0;
 }
 .login-prompt {
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 500;
   margin-bottom: 1.5rem;
   display: flex;
@@ -1064,7 +1109,7 @@ const submitReview = async () => {
 .empty-icon-wrap {
   width: 70px;
   height: 70px;
-  background: #f3f0ff;
+  background: #eaf7f1;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1074,17 +1119,17 @@ const submitReview = async () => {
 
 .empty-state i {
   font-size: 2.2rem;
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .empty-state h3 {
-  color: #151875;
+  color: #17443a;
   font-size: 1.2rem;
   margin: 0 0 0.5rem 0;
 }
 
 .empty-state p {
-  color: #8a8fb9;
+  color: #637a70;
   margin: 0;
   font-size: 0.95rem;
 }
@@ -1098,7 +1143,7 @@ const submitReview = async () => {
 }
 
 .section-title {
-  color: #151875;
+  color: #17443a;
   font-size: 1.8rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -1107,7 +1152,7 @@ const submitReview = async () => {
 .title-underline {
   width: 50px;
   height: 4px;
-  background: #7d4cd4;
+  background: #237a61;
   border-radius: 2px;
 }
 
@@ -1122,24 +1167,24 @@ const submitReview = async () => {
   flex-direction: column;
   background-color: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(21, 24, 117, 0.03);
+  box-shadow: 0 8px 25px rgba(23, 68, 58, 0.03);
   overflow: hidden;
   transition: all 0.3s ease;
-  border: 1px solid #f0eefa;
+  border: 1px solid #edf7f2;
   padding: 1.2rem;
   gap: 1.2rem;
 }
 
 .product-card:hover {
-  box-shadow: 0 12px 30px rgba(21, 24, 117, 0.08);
+  box-shadow: 0 12px 30px rgba(23, 68, 58, 0.08);
   transform: translateY(-4px);
-  border-color: #d5ccf8;
+  border-color: #cce8da;
 }
 
 .product-image-box {
   width: 100%;
   aspect-ratio: 2 / 3;
-  background-color: #f8f9fc;
+  background-color: #f4f8f5;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -1151,8 +1196,8 @@ const submitReview = async () => {
 }
 
 .product-card:hover .product-image-box {
-  background-color: #f3f0ff;
-  color: #d5ccf8;
+  background-color: #eaf7f1;
+  color: #cce8da;
 }
 
 .image-link {
@@ -1188,7 +1233,7 @@ const submitReview = async () => {
 
 .product-title-link {
   text-decoration: none;
-  color: #151875;
+  color: #17443a;
   font-size: 1.1rem;
   font-weight: 700;
   transition: color 0.2s ease;
@@ -1200,7 +1245,7 @@ const submitReview = async () => {
 }
 
 .product-title-link:hover {
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .card-footer {
@@ -1220,18 +1265,18 @@ const submitReview = async () => {
 .view-btn {
   width: 38px;
   height: 38px;
-  background: #f8f9fc;
+  background: #f4f8f5;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #3f509e;
+  color: #16765f;
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .product-card:hover .view-btn {
-  background: #3f509e;
+  background: #16765f;
   color: #ffffff;
 }
 
@@ -1254,7 +1299,7 @@ const submitReview = async () => {
   }
 
   .tabs-navigation {
-    justify-content: flex-start;
+    justify-content: center;
     overflow-x: auto;
     white-space: nowrap;
     padding-bottom: 1rem;
@@ -1285,4 +1330,86 @@ const submitReview = async () => {
     height: 420px;
   }
 }
+.product-main, .card-container, .product-card, .review-item, .add-review-section { border: 0; }
+.product-main { box-shadow: 0 16px 44px rgba(23, 60, 48, 0.07); }
+.price-box { border-bottom: 0; }
+.current-price.discounted, .icon-btn .fa-solid.fa-heart { color: var(--store-primary); }
+.icon-btn, .tag { border: 0; }
+.icon-btn { background: var(--store-mint-soft); }
+.tag { background: var(--store-mint); }
+.meta-info { border-top: 0; }
+.product-information { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr); gap: 1.5rem; margin-bottom: 5rem; }
+.information-card { min-width: 0; padding: clamp(1.4rem, 3vw, 2.25rem); background: #fff; border: 0; border-radius: 1.25rem; box-shadow: 0 14px 36px rgba(23, 60, 48, 0.06); }
+.section-kicker { margin: 0 0 0.45rem; color: var(--store-primary); font-size: 0.73rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.information-title { margin: 0; color: var(--store-forest); font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.information-description { margin: 1rem 0 0; color: var(--store-text-muted); line-height: 1.8; white-space: pre-line; }
+.product-specs { display: grid; gap: 0.55rem; margin: 1rem 0 0; }
+.spec-row { display: grid; grid-template-columns: minmax(6rem, 0.6fr) minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 0.7rem 0.85rem; background: var(--store-mint-soft); border: 0; border-radius: 0.75rem; }
+.spec-row dt { color: var(--store-text-muted); font-size: 0.87rem; font-weight: 700; }
+.spec-row dd { min-width: 0; margin: 0; color: var(--store-forest); font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.spec-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.spec-tags .tag { font-size: 0.72rem; }
+.product-reviews { scroll-margin-top: 6rem; margin-bottom: 5rem; padding: clamp(1.4rem, 3vw, 2.25rem); background: #fff; border: 0; border-radius: 1.25rem; box-shadow: 0 14px 36px rgba(23, 60, 48, 0.06); }
+.reviews-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.review-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; padding: 0.7rem 0.9rem; background: var(--store-mint-soft); border-radius: 999px; color: var(--store-text-muted); font-size: 0.85rem; }
+.review-summary strong { color: var(--store-forest); }
+.product-rating-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
+.rating-stars { position: relative; display: inline-block; color: #d9e5dd; letter-spacing: 0.08em; line-height: 1; white-space: nowrap; }
+.rating-stars-track { display: block; color: #d9e5dd; }
+.rating-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #e5a93a; white-space: nowrap; }
+.rating-value { color: var(--store-forest); font-size: 0.9rem; font-weight: 800; }
+.rating-link { color: var(--store-primary); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.rating-link:hover { text-decoration: underline; }
+.related-rating-stars { font-size: 0.88rem; }
+.review-item { background: var(--store-mint-soft); }
+.add-review-section { background: var(--store-mint-soft); }
+.review-textarea { border: 0; background: #fff; }
+.review-textarea:focus { border: 0; box-shadow: 0 0 0 3px rgba(20, 103, 79, 0.14); }
+.star-btn { padding: 0.1rem; color: #d9e5dd; background: transparent; border: 0; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.star-btn.filled, .star-btn:hover { color: #e5a93a; }
+.stars-clickable { display: flex; gap: 0.15rem; }
+.rating-select { align-items: center; }
+.selected-rating, .review-rating-number { color: var(--store-forest); font-size: 0.85rem; font-weight: 800; }
+.review-stars { align-items: center; }
+.login-prompt { flex-wrap: wrap; padding: 1rem; background: var(--store-mint-soft); border-radius: 0.9rem; }
+.login-prompt a { color: var(--store-primary); font-weight: 800; }
+.review-submit { margin-top: 1rem; }
+.empty-review-stars { display: flex; justify-content: center; gap: .22rem; color: #d9e5dd; }
+.empty-review-stars span { color: #d9e5dd; font-family: "Segoe UI Symbol","Apple Symbols",sans-serif; font-size: 1.45rem; line-height: 1; }
+@media (max-width: 800px) { .product-information { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .reviews-heading { align-items: flex-start; flex-direction: column; } .review-summary { border-radius: 0.8rem; } .spec-row { grid-template-columns: 1fr; gap: 0.25rem; } }
+.page-fade-enter-active, .page-fade-leave-active { transition: opacity 0.18s ease, transform 0.18s ease; }
+.page-fade-enter-from { opacity: 0; transform: translateY(3px); }
+.page-fade-leave-to { opacity: 0; transform: translateY(-3px); }
+.status-message.loading { gap: 0.45rem; padding: 2.75rem 0; font-size: 0.92rem; }
+.status-message.loading i { font-size: 0.82rem; }
+.tabs-navigation { display: flex; justify-content: center; gap: 0.4rem; margin: 0 0 1rem; overflow-x: auto; scroll-margin-top: 5rem; }
+.tab-link { flex: 0 0 auto; padding: 0.62rem 1rem; color: var(--store-text-muted); background: var(--store-mint-soft); border: 0; border-radius: 999px; font-size: 0.84rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.tab-link.active { color: #fff; background: var(--store-primary); }
+.product-information { grid-template-columns: minmax(0, 1fr); margin-bottom: 5rem; }
+.rating-stars { position: relative; display: block; width: 5em; height: 1em; flex: 0 0 5em; line-height: 1; vertical-align: middle; }
+.rating-stars-track, .rating-stars-fill { position: absolute; inset: 0; display: flex; width: 100%; height: 100%; overflow: hidden; }
+.rating-stars-track { color: #d9e5dd; }
+.rating-stars-fill { color: #e5a93a; }
+.rating-stars svg { display: block; flex: 0 0 1em; width: 1em; height: 1em; fill: currentColor; }
+.review-stars .star { display: inline-grid; place-items: center; width: 1rem; height: 1rem; color: #d9e5dd; font-family: "Segoe UI Symbol","Apple Symbols",sans-serif; font-size: 1.05rem; line-height: 1; }
+.review-stars .star.filled { color: #e5a93a; }
+.review-stars .star svg, .star-btn svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.star-btn { display: inline-grid; width: 1.5rem; height: 1.5rem; place-items: center; padding: 0.1rem; border: 0; background: transparent; cursor: pointer; }
+.rating-link { padding: 0; color: var(--store-primary); background: transparent; border: 0; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.rating-link:hover { text-decoration: underline; }
+@media (max-width: 600px) { .tabs-navigation { gap: 0.28rem; } .tab-link { padding: 0.62rem 0.85rem; font-size: 0.84rem; } }
+.rating-stars{position:relative;display:inline-flex;align-items:center;gap:.04em;width:auto;height:1em;flex:0 0 auto;line-height:1;white-space:nowrap}.rating-star{position:relative;display:inline-block;width:1em;height:1em;flex:0 0 1em;line-height:1}.rating-star-base,.rating-star-fill{position:absolute;inset:0;display:block;width:100%;height:100%;fill:currentColor}.rating-star-base{color:#d9e5dd}.rating-star-fill{color:#e5a93a;pointer-events:none}
+.rating-stars{display:inline-flex;align-items:center;gap:.04em;width:auto;height:auto;flex:0 0 auto;line-height:1;white-space:nowrap;vertical-align:middle}.rating-star{position:relative;display:inline-grid;place-items:center;width:1.15em;height:1.15em;flex:0 0 1.15em;line-height:1;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;font-size:1em}.rating-star-base,.rating-star-fill{display:block;width:100%;height:100%;font-size:1.08em;line-height:1;text-align:center;white-space:nowrap}.rating-star-base{color:#d9e5dd}.rating-star-fill{position:absolute;inset:0;overflow:hidden;color:#e5a93a;pointer-events:none}
+.tab-link { min-height: 2.75rem; padding: 0.72rem 1.25rem; font-size: 0.84rem; font-weight: 600; box-shadow: none !important; filter: none; text-shadow: none; }
+.tab-link:hover, .tab-link.active, .tab-link:focus-visible { box-shadow: none !important; filter: none; text-shadow: none; }
+.rating-stars { display: inline-flex !important; align-items: center; gap: .04em; width: auto !important; height: auto !important; flex: 0 0 auto; line-height: 1; white-space: nowrap; vertical-align: middle; }
+.rating-star { position: relative; display: inline-grid !important; place-items: center; width: 1.08em !important; height: 1.08em !important; flex: 0 0 1.08em !important; line-height: 1; font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif; font-size: 1em; }
+.rating-star-base, .rating-star-fill { display: block; width: 100%; height: 100%; font-size: 1em; line-height: 1; text-align: center; white-space: nowrap; }
+.rating-star-base { color: #d9e5dd; }
+.rating-star-fill { position: absolute; inset: 0; overflow: hidden; color: #e5a93a; pointer-events: none; }
+.availability-badge { min-height: 2.45rem; padding: .45rem .9rem; gap: .45rem; border: 0; border-radius: 999px; box-shadow: none; background: var(--store-mint-soft); color: var(--store-primary); font-size: .82rem; font-weight: 750; }
+.stock-high { background: var(--store-mint); color: var(--store-primary); border: 0; }
+.stock-medium { background: #f0f5e8; color: #55783c; border: 0; }
+.stock-empty { background: #f7eeee; color: #995353; border: 0; }
 </style>

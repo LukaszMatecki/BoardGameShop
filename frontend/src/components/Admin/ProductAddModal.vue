@@ -490,7 +490,7 @@ const handleSubmit = async () => {
 
 .modal-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -500,14 +500,14 @@ const handleSubmit = async () => {
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.2rem;
   cursor: pointer;
   padding: 6px;
@@ -515,8 +515,8 @@ const handleSubmit = async () => {
   transition: all 0.2s;
 }
 .close-btn:hover {
-  background-color: #f6f5ff;
-  color: #151875;
+  background-color: #edf8f2;
+  color: #17443a;
 }
 
 .modal-body {
@@ -557,10 +557,10 @@ const handleSubmit = async () => {
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #151875;
+  color: #17443a;
 }
 .required {
-  color: #fb2e86;
+  color: #b85432;
   margin-left: 2px;
 }
 
@@ -575,16 +575,16 @@ textarea {
   font-family: inherit;
   font-size: 0.95rem;
   color: #150e24;
-  background-color: #f8f9ff;
+  background-color: #f1f8f4;
   transition: all 0.3s ease;
   outline: none;
 }
 
 input:focus,
 textarea:focus {
-  border-color: #3f509e;
+  border-color: #16765f;
   background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(63, 80, 158, 0.1);
+  box-shadow: 0 0 0 3px rgba(22, 118, 95, 0.1);
 }
 
 .author-dropdown-container {
@@ -599,7 +599,7 @@ textarea:focus {
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.9rem;
 }
 .arrow-icon {
@@ -610,7 +610,7 @@ textarea:focus {
   transition: color 0.2s;
 }
 .clear-icon:hover {
-  color: #fb2e86;
+  color: #b85432;
 }
 
 .dropdown-list {
@@ -633,16 +633,16 @@ textarea:focus {
 .dropdown-list li {
   padding: 0.6rem 1rem;
   cursor: pointer;
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.95rem;
   transition: background 0.2s;
 }
 .dropdown-list li:hover {
-  background-color: #f6f5ff;
-  color: #3f509e;
+  background-color: #edf8f2;
+  color: #16765f;
 }
 .dropdown-list .no-results {
-  color: #8a8fb9;
+  color: #637a70;
   font-style: italic;
   cursor: default;
   padding: 0.6rem 1rem;
@@ -651,7 +651,7 @@ textarea:focus {
 .image-dropzone {
   border: 2px dashed #dcdcdc;
   border-radius: 12px;
-  background-color: #f8f9ff;
+  background-color: #f1f8f4;
   transition: all 0.2s ease;
   position: relative;
   min-height: 140px;
@@ -661,12 +661,12 @@ textarea:focus {
   overflow: hidden;
 }
 .image-dropzone.is-dragging {
-  border-color: #3f509e;
-  background-color: #f0f2f8;
+  border-color: #16765f;
+  background-color: #f1f6f3;
 }
 .image-dropzone.has-image {
   border-style: solid;
-  border-color: #eae8f5;
+  border-color: #dfede6;
   background: #000;
 }
 .hidden-input {
@@ -681,7 +681,7 @@ textarea:focus {
 }
 .drop-icon {
   font-size: 2rem;
-  color: #3f509e;
+  color: #16765f;
   margin-bottom: 0.5rem;
 }
 .upload-content p {
@@ -690,7 +690,7 @@ textarea:focus {
   margin: 0;
 }
 .upload-content span {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.8rem;
 }
 
@@ -733,7 +733,7 @@ textarea:focus {
 }
 .replace-btn {
   background: #ffffff;
-  color: #151875;
+  color: #17443a;
 }
 .remove-btn {
   background: #e03a5b;
@@ -747,8 +747,8 @@ textarea:focus {
 }
 .pill-label {
   padding: 0.5rem 1rem;
-  background-color: #f0f2f8;
-  color: #8a8fb9;
+  background-color: #f1f6f3;
+  color: #637a70;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -758,9 +758,9 @@ textarea:focus {
   user-select: none;
 }
 .pill-label.active {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
-  box-shadow: 0 4px 10px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 10px rgba(22, 118, 95, 0.2);
 }
 
 .pill-label.active.tag.active {
@@ -803,7 +803,7 @@ textarea:focus {
   border-radius: 50%;
 }
 input:checked + .slider {
-  background-color: #3f509e;
+  background-color: #16765f;
 }
 input:checked + .slider:before {
   transform: translateX(20px);
@@ -811,20 +811,20 @@ input:checked + .slider:before {
 .switch-label {
   font-size: 0.95rem;
   font-weight: 500;
-  color: #4a405c;
+  color: #4a5d54;
 }
 
 .modal-footer {
   padding: 1rem 1.5rem;
-  background-color: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-top: 1px solid #dfede6;
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -837,7 +837,7 @@ input:checked + .slider:before {
   gap: 8px;
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-1px);
 }
 .btn-primary:disabled {
@@ -847,7 +847,7 @@ input:checked + .slider:before {
 
 .btn-text {
   background: transparent;
-  color: #8a8fb9;
+  color: #637a70;
   border: none;
   font-weight: 600;
   cursor: pointer;
@@ -858,7 +858,7 @@ input:checked + .slider:before {
 .loading-state {
   text-align: center;
   padding: 3rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
 }
 </style>

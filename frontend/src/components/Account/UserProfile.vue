@@ -483,33 +483,33 @@ onMounted(loadUserDetails)
               :class="{ active: activeTab === 'dashboard' }"
               @click="setActiveTab('dashboard')"
             >
-              <span class="icon">🏠</span>
+              <span class="icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
               <span class="menu-text">Dashboard</span>
             </li>
             <li
               :class="{ active: activeTab === 'orders' }"
               @click="setActiveTab('orders')"
             >
-              <span class="icon">📦</span>
+              <span class="icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span>
               <span class="menu-text">Order History</span>
             </li>
             <li
               :class="{ active: activeTab === 'addresses' }"
               @click="setActiveTab('addresses')"
             >
-              <span class="icon">📍</span>
+              <span class="icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
               <span class="menu-text">Saved Addresses</span>
             </li>
             <li
               :class="{ active: activeTab === 'discount-codes' }"
               @click="setActiveTab('discount-codes')"
             >
-              <span class="icon">🏷️</span>
+              <span class="icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
               <span class="menu-text">My Discount Codes</span>
             </li>
             <li class="divider"></li>
             <li @click="handleLogout" class="logout-item">
-              <span class="icon">🚪</span>
+              <span class="icon"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
               <span class="menu-text">Sign Out</span>
             </li>
           </ul>
@@ -690,7 +690,7 @@ onMounted(loadUserDetails)
                       display: flex;
                       justify-content: space-between;
                       align-items: center;
-                      border-bottom: 1px solid #eae8f5;
+                      border-bottom: 1px solid #dfede6;
                       padding-bottom: 1rem;
                       margin-bottom: 1rem;
                     "
@@ -867,7 +867,7 @@ onMounted(loadUserDetails)
               style="text-align: center; padding: 3rem"
             >
               <span style="font-size: 3rem; display: block; margin-bottom: 1rem"
-                >📦</span
+                ><i class="fa-solid fa-box" aria-hidden="true"></i></span
               >
               <p class="detail-label">You haven't placed any orders yet.</p>
               <button
@@ -938,8 +938,7 @@ onMounted(loadUserDetails)
                     @click="deleteAddress(addr.idAdresu)"
                     style="
                       padding: 0.5rem 1rem;
-                      color: #fb2e86;
-                      border-color: #fdf2f6;
+                      color: #14674f;
                     "
                   >
                     Delete
@@ -953,7 +952,7 @@ onMounted(loadUserDetails)
               style="text-align: center; padding: 3rem"
             >
               <span style="font-size: 3rem; display: block; margin-bottom: 1rem"
-                >📍</span
+                ><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span
               >
               <p class="detail-label">No addresses saved yet.</p>
             </div>
@@ -1085,7 +1084,7 @@ onMounted(loadUserDetails)
               style="text-align: center; padding: 3rem"
             >
               <span style="font-size: 3rem; display: block; margin-bottom: 1rem"
-                >🎟️</span
+                ><i class="fa-solid fa-ticket" aria-hidden="true"></i></span
               >
               <p class="detail-label">You don't have any discount codes yet.</p>
             </div>
@@ -1110,17 +1109,17 @@ onMounted(loadUserDetails)
                 <span class="detail-label">Selected Product</span>
                 <div
                   style="
-                    background-color: #f6f5ff;
+                    background-color: #edf8f2;
                     padding: 0.8rem;
                     border-radius: 8px;
-                    border: 1px solid #cfd4ed;
-                    color: #151875;
+                    border: 1px solid #cbdcd2;
+                    color: #17443a;
                     font-weight: 600;
                   "
                 >
                   <i
                     class="fa-solid fa-cube"
-                    style="color: #3f509e; margin-right: 8px"
+                    style="color: #16765f; margin-right: 8px"
                   ></i>
                   {{ issueForm.productName }}
                 </div>
@@ -1133,7 +1132,7 @@ onMounted(loadUserDetails)
                   class="detail-input"
                   v-model="issueForm.email"
                   disabled
-                  style="background-color: #f0f2f8; cursor: not-allowed"
+                  style="background-color: #f1f6f3; cursor: not-allowed"
                 />
               </div>
 
@@ -1147,7 +1146,7 @@ onMounted(loadUserDetails)
                     border-radius: 8px;
                     border: 1px solid #dcdcdc;
                     font-weight: 600;
-                    color: #151875;
+                    color: #17443a;
                   "
                 >
                   <option
@@ -1183,7 +1182,7 @@ onMounted(loadUserDetails)
                 style="
                   margin-top: 1.25rem;
                   font-size: 0.85rem;
-                  color: #8a8fb9;
+                  color: #637a70;
                   display: flex;
                   gap: 8px;
                   align-items: flex-start;
@@ -1195,7 +1194,7 @@ onMounted(loadUserDetails)
               >
                 <i
                   class="fa-solid fa-circle-info"
-                  style="color: #3f509e; margin-top: 2px"
+                  style="color: #16765f; margin-top: 2px"
                 ></i>
                 <p style="margin: 0; line-height: 1.4">
                   <strong>Please note:</strong> Any further communication
@@ -1237,7 +1236,7 @@ onMounted(loadUserDetails)
 
 <style scoped>
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -1245,7 +1244,7 @@ onMounted(loadUserDetails)
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -1258,7 +1257,7 @@ onMounted(loadUserDetails)
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -1266,7 +1265,7 @@ onMounted(loadUserDetails)
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -1278,7 +1277,7 @@ onMounted(loadUserDetails)
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #14674f;
   font-weight: 600;
 }
 
@@ -1294,7 +1293,7 @@ onMounted(loadUserDetails)
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -1308,7 +1307,7 @@ onMounted(loadUserDetails)
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1319,15 +1318,15 @@ onMounted(loadUserDetails)
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #fb2e86;
+  color: #14674f;
   font-weight: 600;
-  background-color: #fdf2f6;
+  background-color: #fff2ec;
 }
 
 .icon {
@@ -1344,7 +1343,7 @@ onMounted(loadUserDetails)
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
   cursor: default !important;
@@ -1363,21 +1362,21 @@ onMounted(loadUserDetails)
   border-radius: 16px;
   padding: 2.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .profile-header {
   display: flex;
   align-items: center;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   margin-bottom: 2.5rem;
 }
 
 .profile-avatar {
   width: 80px;
   height: 80px;
-  background-color: #fb2e86;
+  background-color: #14674f;
   color: #ffffff;
   font-size: 2.2rem;
   font-weight: 700;
@@ -1386,7 +1385,7 @@ onMounted(loadUserDetails)
   justify-content: center;
   border-radius: 50%;
   margin-right: 1.5rem;
-  box-shadow: 0 4px 10px rgba(251, 46, 134, 0.2);
+  box-shadow: 0 4px 10px rgba(20, 103, 79, 0.18);
 }
 
 .profile-title {
@@ -1395,19 +1394,19 @@ onMounted(loadUserDetails)
 
 .profile-title h2 {
   font-size: 1.8rem;
-  color: #151875;
+  color: #17443a;
   margin: 0 0 0.3rem 0;
   font-weight: 700;
 }
 
 .profile-title p {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   margin: 0;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -1424,13 +1423,13 @@ onMounted(loadUserDetails)
 }
 
 .btn-primary:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
 }
 
 .section-title {
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
 }
@@ -1449,7 +1448,7 @@ onMounted(loadUserDetails)
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 0;
-  border-bottom: 1px dashed #eae8f5;
+  border-bottom: 1px dashed #dfede6;
 }
 
 .order-item-row:last-child {
@@ -1464,13 +1463,13 @@ onMounted(loadUserDetails)
 
 .item-name {
   font-weight: 600;
-  color: #151875;
+  color: #17443a;
   font-size: 0.95rem;
 }
 
 .item-id {
   font-size: 0.75rem;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .item-calculation {
@@ -1481,8 +1480,8 @@ onMounted(loadUserDetails)
 }
 
 .item-qty {
-  background-color: #f0f2f8;
-  color: #3f509e;
+  background-color: #f1f6f3;
+  color: #16765f;
   font-weight: 700;
   font-size: 0.8rem;
   padding: 2px 6px;
@@ -1491,7 +1490,7 @@ onMounted(loadUserDetails)
 
 .item-price {
   font-size: 0.9rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 600;
 }
 
@@ -1545,7 +1544,7 @@ onMounted(loadUserDetails)
 
 .modal-header h3 {
   margin: 0;
-  color: #151875;
+  color: #17443a;
   font-size: 1.3rem;
 }
 
@@ -1553,12 +1552,12 @@ onMounted(loadUserDetails)
   background: none;
   border: none;
   font-size: 1.7rem;
-  color: #8a8fb9;
+  color: #637a70;
   cursor: pointer;
 }
 
 .close-btn:hover {
-  color: #fb2e86;
+  color: #14674f;
 }
 
 .details-grid {
@@ -1575,7 +1574,7 @@ onMounted(loadUserDetails)
 
 .detail-label {
   font-size: 0.9rem;
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1603,18 +1602,18 @@ onMounted(loadUserDetails)
 
 .detail-input:focus {
   background-color: #ffffff;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
 }
 
 .security-flex {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #fbfbfe;
+  background-color: #f8fcfa;
   padding: 1.5rem;
   border-radius: 12px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .security-info {
@@ -1623,15 +1622,15 @@ onMounted(loadUserDetails)
 }
 
 .password-form-card {
-  background-color: #fbfbfe;
+  background-color: #f8fcfa;
   padding: 2rem;
   border-radius: 12px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .btn-outline {
   background-color: transparent;
-  color: #151875;
+  color: #17443a;
   border: 1px solid #dcdcdc;
   padding: 0.7rem 1.4rem;
   border-radius: 8px;
@@ -1642,7 +1641,7 @@ onMounted(loadUserDetails)
 }
 
 .btn-outline:hover {
-  border-color: #8a8fb9;
+  border-color: #637a70;
   background-color: #ffffff;
 }
 
@@ -1656,24 +1655,24 @@ onMounted(loadUserDetails)
 }
 
 .btn-action.edit {
-  background-color: #f6f5ff;
-  color: #3f509e;
-  border: 1px solid #3f509e;
+  background-color: #edf8f2;
+  color: #16765f;
+  border: 1px solid #16765f;
 }
 
 .btn-action.edit:hover {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
 }
 
 .btn-action.delete {
-  background-color: #fff0f4;
-  color: #fb2e86;
-  border: 1px solid #fb2e86;
+  background-color: #fff0f0;
+  color: #b93838;
+  border: 0;
 }
 
 .btn-action.delete:hover {
-  background-color: #fb2e86;
+  background-color: #b93838;
   color: #ffffff;
 }
 
@@ -1746,19 +1745,19 @@ onMounted(loadUserDetails)
 }
 
 .expanded-row {
-  background-color: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-top: 1px solid #dfede6;
   padding: 1.5rem;
 }
 
 .expanded-row:hover {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
 }
 
 .active-btn {
-  background-color: #3f509e !important;
+  background-color: #16765f !important;
   color: white !important;
-  border-color: #3f509e !important;
+  border-color: #16765f !important;
 }
 @keyframes modalFadeIn {
   from {
@@ -1782,14 +1781,14 @@ onMounted(loadUserDetails)
 
 .discount-card {
   display: flex;
-  background-color: #fbfbfe;
-  border: 2px dashed #3f509e;
+  background-color: #f8fcfa;
+  border: 2px dashed #16765f;
   border-radius: 12px;
   overflow: hidden;
 }
 
 .discount-percentage {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   font-size: 1.5rem;
   font-weight: 800;
@@ -1812,7 +1811,7 @@ onMounted(loadUserDetails)
 .discount-code-text {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   letter-spacing: 2px;
   margin: 0;
 }
@@ -1820,7 +1819,7 @@ onMounted(loadUserDetails)
 .btn-copy {
   background: none;
   border: none;
-  color: #fb2e86;
+  color: #14674f;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -1838,13 +1837,13 @@ onMounted(loadUserDetails)
 
 .order-items-section {
   margin-top: 1.5rem;
-  border-top: 1px dashed #eae8f5;
+  border-top: 1px dashed #dfede6;
   padding-top: 1.5rem;
 }
 
 .items-title {
   font-size: 1.05rem;
-  color: #151875;
+  color: #17443a;
   margin: 0 0 1rem 0;
   font-weight: 700;
 }
@@ -1857,7 +1856,7 @@ onMounted(loadUserDetails)
 
 .item-tile {
   background: #ffffff;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   padding: 1rem;
   border-radius: 8px;
   display: flex;
@@ -1877,12 +1876,12 @@ onMounted(loadUserDetails)
   justify-content: space-between;
   align-items: center;
   font-size: 0.9rem;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .item-price {
   font-weight: 700;
-  color: #3f509e;
+  color: #16765f;
 }
 
 .order-total-expanded {
@@ -1893,7 +1892,7 @@ onMounted(loadUserDetails)
 }
 
 .order-total-expanded strong {
-  color: #3f509e;
+  color: #16765f;
   font-size: 1.4rem;
   margin-left: 0.5rem;
 }
@@ -1948,7 +1947,7 @@ onMounted(loadUserDetails)
   .order-summary-footer {
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 1px solid #eae8f5;
+    border-top: 1px solid #dfede6;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -1958,7 +1957,7 @@ onMounted(loadUserDetails)
     display: flex;
     justify-content: space-between;
     font-size: 0.95rem;
-    color: #8a8fb9;
+    color: #637a70;
   }
 
   .order-total-expanded {
@@ -1969,7 +1968,7 @@ onMounted(loadUserDetails)
   }
 
   .order-total-expanded strong {
-    color: #3f509e;
+    color: #16765f;
     font-size: 1.4rem;
     margin-left: 0.5rem;
   }
@@ -1981,20 +1980,37 @@ onMounted(loadUserDetails)
   }
 
   .used-card .discount-percentage {
-    background-color: #8a8fb9;
+    background-color: #637a70;
   }
 
   .used-text {
     text-decoration: line-through;
-    color: #8a8fb9;
+    color: #637a70;
   }
 
   .used-badge {
-    color: #8a8fb9;
+    color: #637a70;
     font-weight: 700;
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
 }
+.page-wrapper { font-family: inherit; }
+.sidebar-card, .dashboard-card { border: 0; box-shadow: 0 14px 36px rgba(23, 60, 48, 0.06); }
+.profile-header { border-bottom: 0; }
+.security-flex, .password-form-card { border: 0; }
+.detail-input { border: 0; background: var(--store-mint-soft); }
+.detail-input:focus { border: 0; box-shadow: 0 0 0 3px rgba(20, 103, 79, 0.14); }
+.btn-outline { border: 0; background: var(--store-mint-soft); }
+.btn-outline:hover { border: 0; background: var(--store-mint); }
+.btn-action.edit, .btn-action.delete { border: 0; }
+.btn-action.delete { color: #b93838; background: #fff0f0; }
+.btn-action.delete:hover { color: #fff; background: #b93838; }
+.menu-list li.active, .active-page { color: var(--store-primary); }
+.menu-list li.active { background: var(--store-mint); }
+.profile-avatar { background: var(--store-primary); box-shadow: 0 8px 20px rgba(20, 103, 79, 0.18); }
+.icon { color: var(--store-primary); }
+.profile-empty-icon, .empty-state > span > i.fa-solid { color: var(--store-primary); }
+.btn-copy, .close-btn:hover { color: var(--store-primary); }
 </style>

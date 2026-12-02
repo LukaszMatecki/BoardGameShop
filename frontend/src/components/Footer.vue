@@ -1,36 +1,37 @@
 <script setup></script>
 
 <template>
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="footer-top">
-      <div class="container">
-        <div class="footer-grid"> 
+      <div class="footer-container">
+        <div class="footer-grid">
           <div class="footer-col brand-col">
-            <router-link to="/" class="logo">Shop Kotika</router-link>
+            <router-link to="/" class="logo">Planszowo</router-link>
+            <p class="footer-intro">Planszówki na wspólny czas.</p>
             <div class="contact-info">
-              <p>Contact Info</p>
-              <p>Stefana Banacha 22, Lodz, Poland</p>
+              <p class="contact-heading">Kontakt</p>
+              <p>Stefana Banacha 22, Łódź, Polska</p>
               <p>+48 591 182 321</p>
-              <p>shop@kotika.com</p>
+              <p>shop@planszarnia.pl</p>
             </div>
           </div>
 
           <div class="footer-col">
-            <h3>Customer Care</h3>
+            <h3>Obsługa sklepu</h3>
             <ul>
-              <li><router-link to="/profile">My Account</router-link></li>
-              <li><a href="#">Discount</a></li>
-              <li><a href="#">Returns</a></li>
-              <li><a href="#">Orders History</a></li>
-              <li><a href="#">Order Tracking</a></li>
+              <li><router-link to="/profile">Moje konto</router-link></li>
+              <li><router-link to="/products">Promocje</router-link></li>
+              <li><router-link to="/contact">Zwroty i kontakt</router-link></li>
+              <li><router-link to="/cart">Koszyk</router-link></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <h3>Pages</h3>
+            <h3>Sklep</h3>
             <ul>
-              <li><router-link to="/products">Browse the Shop</router-link></li>
-              <li><a href="#">Category</a></li>
+              <li><router-link to="/products">Katalog gier</router-link></li>
+              <li><router-link to="/wishlist">Ulubione</router-link></li>
+              <li><router-link to="/contact">Kontakt</router-link></li>
             </ul>
           </div>
         </div>
@@ -38,12 +39,12 @@
     </div>
 
     <div class="footer-bottom">
-      <div class="container bottom-content">
-        <p>© Shop Kotika - All Rights Reserved</p>
-        <div class="social-links">
-          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <div class="footer-container bottom-content">
+        <p>© Planszowo, wszelkie prawa zastrzeżone</p>
+        <div class="social-links" aria-label="Media społecznościowe">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -51,173 +52,147 @@
 </template>
 
 <style scoped>
-.footer {
-  border-top: 1px solid #ccc;
-
-  color: #8a8fb9;
-  font-size: 14px;
+.site-footer {
+  width: 100%;
+  color: var(--store-text-muted);
+  background: var(--store-mint-soft);
+  border-top: 1px solid var(--store-border);
 }
 
-.container {
-  max-width: 1400px;
+.footer-container {
+  width: min(100% - 3rem, 1320px);
   margin: 0 auto;
-  padding: 0 20px;
 }
 
 .footer-top {
-  background-color: #f3f4fb;
-  padding: 60px 0;
+  padding: clamp(2.8rem, 6vw, 4rem) 0;
 }
 
 .footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
 }
 
 .footer-col {
-  flex: 1;
-  min-width: 180px;
+  min-width: 0;
 }
 
-.brand-col {
-  flex: 2;
-  min-width: 300px;
-}
-
-.logo {
-  display: inline-block; 
-  font-size: 28px;
-  font-weight: 800;
-  color: #0a0a2a;
+.brand-col .logo {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--store-forest);
+  font-family: "Rubik", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
   text-decoration: none;
-  margin-bottom: 20px;
 }
 
-.subscribe-form {
-  display: flex;
-  margin-bottom: 25px;
-  max-width: 350px;
-}
-
-.subscribe-form input {
-  padding: 10px 12px;
-  border: none;
-  border-radius: 3px 0 0 3px;
-  background-color: #ffffff;
-  color: #8a8fb9;
-  outline: none;
-  flex-grow: 1;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.subscribe-form button {
-  padding: 10px 20px;
-  background-color: #ed4c8b;
-  color: #ffffff;
-  border: none;
-  border-radius: 0 3px 3px 0;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.subscribe-form button:hover {
-  background-color: #d63d7a;
+.footer-intro {
+  margin: 0 0 1.3rem;
+  color: var(--store-text-muted);
 }
 
 .contact-info p {
-  margin-bottom: 8px;
+  margin: 0 0 0.45rem;
   line-height: 1.5;
 }
 
+.contact-info .contact-heading {
+  margin-bottom: 0.7rem;
+  color: var(--store-forest);
+  font-weight: 800;
+}
+
 .footer-col h3 {
-  color: #0a0a2a;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
+  margin: 0 0 1rem;
+  color: var(--store-forest);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .footer-col ul {
-  list-style: none;
-  padding: 0;
+  display: grid;
+  gap: 0.7rem;
   margin: 0;
-}
-
-.footer-col ul li {
-  margin-bottom: 12px;
+  padding: 0;
+  list-style: none;
 }
 
 .footer-col ul a {
-  color: #8a8fb9;
+  color: var(--store-text-muted);
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
 .footer-col ul a:hover {
-  color: #ed4c8b;
+  color: var(--store-primary);
 }
 
 .footer-bottom {
-  background-color: #e6e7f0;
-  padding: 12px 0;
+  padding: 1rem 0;
+  color: #e4eee7;
+  background: var(--store-forest);
 }
 
 .bottom-content {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .bottom-content p {
-  color: #636682;
-  font-size: 14px;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 .social-links {
   display: flex;
-  gap: 10px;
+  gap: 0.55rem;
 }
 
 .social-links a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 26px;
-  height: 26px;
-  background-color: #151875;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
   color: #ffffff;
+  background: var(--store-primary);
   border-radius: 50%;
   text-decoration: none;
-  font-size: 12px;
-  transition: background-color 0.3s ease;
 }
 
 .social-links a:hover {
-  background-color: #ed4c8b;
+  background: var(--store-accent);
 }
 
-@media (max-width: 992px) {
+@media (max-width: 840px) {
   .footer-grid {
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
   }
+
   .brand-col {
-    min-width: 100%;
+    grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 768px) {
-  .footer-grid {
-    flex-direction: column;
+@media (max-width: 560px) {
+  .footer-container {
+    width: min(100% - 2rem, 1320px);
   }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-col {
+    grid-column: auto;
+  }
+
   .bottom-content {
+    align-items: flex-start;
     flex-direction: column;
-    text-align: center;
   }
 }
 </style>

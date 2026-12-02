@@ -182,7 +182,7 @@ const handleSubmit = async () => {
 
 .modal-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -192,14 +192,14 @@ const handleSubmit = async () => {
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.2rem;
   cursor: pointer;
   padding: 6px;
@@ -207,8 +207,8 @@ const handleSubmit = async () => {
   transition: all 0.2s;
 }
 .close-btn:hover {
-  background-color: #f6f5ff;
-  color: #151875;
+  background-color: #edf8f2;
+  color: #17443a;
 }
 
 .modal-body {
@@ -242,11 +242,11 @@ const handleSubmit = async () => {
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #151875;
+  color: #17443a;
 }
 
 .required {
-  color: #fb2e86;
+  color: #b85432;
   margin-left: 2px;
 }
 
@@ -258,28 +258,28 @@ input[type="text"] {
   font-family: inherit;
   font-size: 0.95rem;
   color: #150e24;
-  background-color: #f8f9ff;
+  background-color: #f1f8f4;
   transition: all 0.3s ease;
   outline: none;
 }
 
 input:focus {
-  border-color: #3f509e;
+  border-color: #16765f;
   background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(63, 80, 158, 0.1);
+  box-shadow: 0 0 0 3px rgba(22, 118, 95, 0.1);
 }
 
 .modal-footer {
   padding: 1rem 1.5rem;
-  background-color: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-top: 1px solid #dfede6;
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -292,7 +292,7 @@ input:focus {
   gap: 8px;
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-1px);
 }
 .btn-primary:disabled {
@@ -302,7 +302,7 @@ input:focus {
 
 .btn-text {
   background: transparent;
-  color: #8a8fb9;
+  color: #637a70;
   border: none;
   font-weight: 600;
   cursor: pointer;
@@ -310,7 +310,7 @@ input:focus {
   border-radius: 8px;
 }
 .btn-text:hover {
-  color: #151875;
-  background-color: #f6f5ff;
+  color: #17443a;
+  background-color: #edf8f2;
 }
 </style>

@@ -1,660 +1,260 @@
 <script setup>
-import { ref, onMounted } from "vue"
-import api from "../services/axios.js"
-import { handleErrors } from "../../errors/ErrorHandler.js"
-import ErrorCard from "../../errors/ErrorCard.vue"
+import { computed, onMounted, ref } from "vue"
+import api from "@/services/axios.js"
+import { language } from "@/i18n.js"
 
 const products = ref([])
-const fantasyProducts = ref([])
-const isLoading = ref(false)
-const isFantasyLoading = ref(false)
-const fetchError = ref(null)
-const fantasyError = ref(null)
+const isLoading = ref(true)
+const fetchError = ref("")
+
+const featuredProducts = computed(() =>
+  products.value
+    .filter((product) => !product.czyUkryty)
+    .slice(0, 4),
+)
+
+const formatPrice = (value) =>
+  new Intl.NumberFormat(language.value === "pl" ? "pl-PL" : "en-GB", {
+    style: "currency",
+    currency: "PLN",
+  }).format(Number(value) || 0)
+
+const discountedPrice = (product) => {
+  const discount = Math.min(100, Math.max(0, Number(product.promocjaWProc) || 0))
+  return (Number(product.cena) || 0) * (1 - discount / 100)
+}
+
+const productLink = (product) => "/products/" + product.idProduktu
 
 const loadProducts = async () => {
   isLoading.value = true
-  fetchError.value = null
+  fetchError.value = ""
   try {
     const response = await api.get("products")
-    products.value = response.data.slice(0, 3).map((item) => {
-      const discount = item.promocjaWProc || 0
-      const originalPrice = item.cena
-      const finalPrice = discount > 0 ? originalPrice * (1 - discount / 100) : originalPrice
-
-      return {
-        id: item.idProduktu,
-        name: item.nazwaProduktu,
-        oldPrice: discount > 0 ? `${originalPrice.toFixed(2)} PLN` : null,
-        price: `${finalPrice.toFixed(2)} PLN`,
-        author: `${item.autorImie} ${item.autorNazwisko}`,
-        image: item.zdjecie
-      }
-    })
-  } catch (error) {
-    handleErrors(error, fetchError)
+    products.value = Array.isArray(response.data) ? response.data : []
+  } catch {
+    fetchError.value = language.value === "pl"
+      ? "Nie udało się załadować gier. Spróbuj ponownie."
+      : "Games could not be loaded. Please try again."
   } finally {
     isLoading.value = false
   }
 }
 
-const loadDiscountProducts = async () => {
-  isFantasyLoading.value = true
-  fantasyError.value = null
-  try {
-    const response = await api.get("products")
-    fantasyProducts.value = response.data
-      .filter(item => (item.promocjaWProc || 0) > 0)
-      .map((item) => {
-        const discount = item.promocjaWProc || 0
-        const originalPrice = item.cena
-        const finalPrice = originalPrice * (1 - discount / 100)
-        return {
-          id: item.idProduktu,
-          name: item.nazwaProduktu,
-          oldPrice: `${originalPrice.toFixed(2)} PLN`,
-          price: `${finalPrice.toFixed(2)} PLN`,
-          author: `${item.autorImie} ${item.autorNazwisko}`,
-          image: item.zdjecie
-        }
-      })
-  } catch (error) {
-    handleErrors(error, fantasyError)
-  } finally {
-    isFantasyLoading.value = false
-  }
-}
-
-onMounted(() => {
-  loadProducts()
-  loadDiscountProducts()
-})
+onMounted(loadProducts)
 </script>
 
 <template>
-  <section class="hero-section">
-    <div class="hero-container">
-      <div class="hero-left">
-        <p class="hero-subtext">Polish board games for every table</p>
-        <h1 class="hero-title">Board Game Collection</h1>
-        <p class="hero-description">
-          Discover memorable tabletop games created by Polish designers. 
-          Choose your next adventure, strategy, or cooperative challenge.
+  <main class="home-page">
+    <section class="home-hero">
+      <div class="home-hero-content">
+        <p class="eyebrow">{{ language === "pl" ? "Planszowo • sklep z planszówkami" : "Planszowo • board game shop" }}</p>
+        <h1>{{ language === "pl" ? "Zbierz ekipę. Resztą zajmie się dobra gra." : "Bring everyone together. Let a great game do the rest." }}</h1>
+        <p class="home-hero-description">
+          {{ language === "pl"
+            ? "Odkrywaj planszówki na rodzinne wieczory, spotkania ze znajomymi i małe wielkie przygody."
+            : "Find board games for family nights, friends, and little adventures around the table." }}
         </p>
-        <router-link to="/products" class="hero-button">Browse Games</router-link>
-      </div>
-
-      <div class="hero-right">
-        <div class="circles-group">
-          <div class="circle circle-outer"></div>
-          <div class="circle circle-inner"></div>
-          
-          <div class="book-showcase" v-if="products.length > 0">
-            <div class="book-card card-left">
-              <img v-if="products[2]?.image" :src="products[2].image" alt="Board game box" />
-              <div v-else class="placeholder-img"><i class="fa-solid fa-dice"></i></div>
-            </div>
-            <div class="book-card card-right">
-              <img v-if="products[1]?.image" :src="products[1].image" alt="Board game box" />
-              <div v-else class="placeholder-img"><i class="fa-solid fa-dice"></i></div>
-            </div>
-            <div class="book-card card-center">
-              <img v-if="products[0]?.image" :src="products[0].image" alt="Board game box" />
-              <div v-else class="placeholder-img"><i class="fa-solid fa-dice"></i></div>
-            </div>
-          </div>
+        <div class="home-hero-actions">
+          <router-link to="/products" class="primary-button">
+            {{ language === "pl" ? "Odkryj gry" : "Explore games" }}
+            <span aria-hidden="true">›</span>
+          </router-link>
+          <router-link to="/contact" class="text-link">
+            {{ language === "pl" ? "Poznaj nasz sklep" : "Get to know our shop" }}
+          </router-link>
         </div>
-        
-        <div class="off-badge">
-          <span>50%</span>
-          <span>off</span>
+        <div class="home-hero-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>{{ language === "pl" ? "Wybierz tytuł na następny wspólny wieczór" : "Choose a title for your next game night" }}</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="latest-products">
-    <div class="products-container">
-      <h2 class="section-title">Polish Board Games</h2>
+      <div class="home-hero-art" aria-label="Wybrane gry planszowe">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="game-stack">
+          <div class="game-card game-card-back">
+            <img v-if="featuredProducts[1]?.zdjecie" :src="featuredProducts[1].zdjecie" :alt="featuredProducts[1].nazwaProduktu" />
+            <span v-else class="game-placeholder" aria-hidden="true">♟</span>
+          </div>
+          <div class="game-card game-card-front">
+            <img v-if="featuredProducts[0]?.zdjecie" :src="featuredProducts[0].zdjecie" :alt="featuredProducts[0].nazwaProduktu" />
+            <span v-else class="game-placeholder" aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <div class="floating-die" aria-hidden="true">●<br />● ●</div>
+      </div>
+    </section>
 
-      <div v-if="isLoading" class="status-message loading">
-        <i class="fa-solid fa-spinner fa-spin"></i> Loading...
+    <section class="featured-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{{ language === "pl" ? "Dobre wybory na początek" : "A good place to start" }}</p>
+          <h2>{{ language === "pl" ? "Gry, które warto poznać" : "Games worth discovering" }}</h2>
+        </div>
+        <router-link to="/products" class="catalog-link">
+          {{ language === "pl" ? "Zobacz wszystkie" : "Browse all games" }} <span aria-hidden="true">›</span>
+        </router-link>
       </div>
 
-      <ErrorCard
-        v-else-if="fetchError"
-        :message="fetchError.message"
-        @retry="loadProducts"
-      />
+      <div v-if="isLoading" class="product-grid" aria-label="Ładowanie gier">
+        <div v-for="item in 4" :key="item" class="product-skeleton">
+          <div class="skeleton-image"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
 
-      <div v-else class="products-grid">
-        <div class="product-card" v-for="product in products" :key="product.id">
-          <div class="product-image-box">
-            <router-link :to="`/products/${product.id}`" class="image-link">
-              <img
-                v-if="product.image"
-                :src="product.image"
-                :alt="product.name"
-                class="product-image"
-              />
-              <i v-else class="fa-regular fa-image"></i>
-            </router-link>
-          </div>
+      <div v-else-if="fetchError" class="load-error" role="alert">
+        <p>{{ fetchError }}</p>
+        <button type="button" class="retry-button" @click="loadProducts">
+          {{ language === "pl" ? "Spróbuj ponownie" : "Try again" }}
+        </button>
+      </div>
 
-          <div class="product-info">
-            <div class="product-details">
-              <router-link :to="`/products/${product.id}`" class="product-title-link">
-                <span class="product-name">{{ product.name }}</span>
-              </router-link>
-              <span class="product-author">Designed by <strong>{{ product.author }}</strong></span>
-            </div>
-
+      <div v-else-if="featuredProducts.length" class="product-grid">
+        <article v-for="product in featuredProducts" :key="product.idProduktu" class="product-card">
+          <router-link :to="productLink(product)" class="product-image">
+            <img v-if="product.zdjecie" :src="product.zdjecie" :alt="product.nazwaProduktu" loading="lazy" />
+            <span v-else class="game-placeholder" aria-hidden="true">✦</span>
+            <span v-if="Number(product.promocjaWProc) > 0" class="discount-badge">
+              -{{ Math.round(Number(product.promocjaWProc)) }}%
+            </span>
+          </router-link>
+          <div class="product-copy">
+            <p class="product-author">{{ [product.autorImie, product.autorNazwisko].filter(Boolean).join(" ") }}</p>
+            <router-link :to="productLink(product)" class="product-name">{{ product.nazwaProduktu }}</router-link>
             <div class="product-prices">
-            <div class="product-prices">
-            <span v-if="product.oldPrice" class="old-price">{{ product.oldPrice }}</span>
-            <span :class="['current-price', { 'discounted': product.oldPrice }]">{{ product.price }}</span>
-          </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section v-if="fantasyProducts.length > 0" class="latest-products promo-section">
-    <div class="products-container">
-      <h2 class="section-title">Special Offers</h2>
-
-      <div v-if="isFantasyLoading" class="status-message loading">
-        <i class="fa-solid fa-spinner fa-spin"></i> Loading promotions...
-      </div>
-
-      <ErrorCard
-        v-else-if="fantasyError"
-        :message="fantasyError.message"
-        @retry="loadFantasyProducts"
-      />
-
-      <div v-else class="products-grid">
-        <div class="product-card" v-for="product in fantasyProducts" :key="product.id">
-          <div class="product-image-box">
-            <router-link :to="`/products/${product.id}`" class="image-link">
-              <img
-                v-if="product.image"
-                :src="product.image"
-                :alt="product.name"
-                class="product-image"
-              />
-              <i v-else class="fa-regular fa-image"></i>
-            </router-link>
-          </div>
-
-          <div class="product-info">
-            <div class="product-details">
-              <router-link :to="`/products/${product.id}`" class="product-title-link">
-                <span class="product-name">{{ product.name }}</span>
-              </router-link>
-              <span class="product-author">Designed by <strong>{{ product.author }}</strong></span>
-            </div>
-
-            <div class="product-prices">
-              <div class="product-prices">
-              <span v-if="product.oldPrice" class="old-price">{{ product.oldPrice }}</span>
-              <span :class="['current-price', { 'discounted': product.oldPrice }]">{{ product.price }}</span>
-            </div>
+              <span v-if="Number(product.promocjaWProc) > 0" class="old-price">{{ formatPrice(product.cena) }}</span>
+              <strong>{{ formatPrice(discountedPrice(product)) }}</strong>
             </div>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
-  </section>
+
+      <p v-else class="empty-state">
+        {{ language === "pl" ? "Wkrótce pojawią się tu polecane gry." : "Featured games will appear here soon." }}
+      </p>
+    </section>
+
+    <section class="closing-banner">
+      <div>
+        <p class="eyebrow">{{ language === "pl" ? "Nie trzeba wielkiego planu" : "No big plan needed" }}</p>
+        <h2>{{ language === "pl" ? "Wystarczy dobry pretekst, żeby zagrać." : "A good reason to play is all you need." }}</h2>
+      </div>
+      <router-link to="/products" class="banner-button">
+        {{ language === "pl" ? "Znajdź swoją grę" : "Find your game" }} <span aria-hidden="true">›</span>
+      </router-link>
+    </section>
+  </main>
 </template>
 
 <style scoped>
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
-
-.hero-section {
-  background-color: #f6f5ff;
-  padding: 5rem 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.hero-container {
-  max-width: 1280px;
-  width: 100%;
+.home-page {
+  width: min(100% - 3rem, 1320px);
   margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
-
-.hero-left {
-  flex: 1;
-  max-width: 37.5rem;
-}
-
-.hero-subtext {
-  color: #fb2e86;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.hero-title {
-  color: #151875;
-  font-size: 3.2rem;
-  font-weight: 800;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-}
-
-.hero-description {
-  color: #8a8fb9;
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 2.5rem;
-  max-width: 85%;
-}
-
-.hero-button {
-  display: inline-block;
-  background-color: #fb2e86;
-  color: #ffffff;
-  border: none;
-  padding: 1rem 2.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(251, 46, 134, 0.2);
-}
-
-.hero-button:hover {
-  background-color: #e01b6f;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(251, 46, 134, 0.3);
-}
-
-.hero-right {
-  flex: 1;
+.home-hero {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.circles-group {
-  position: relative;
-  width: 31.25rem;
-  height: 31.25rem;
-}
-
-.circle {
-  border-radius: 50%;
-  position: absolute;
-}
-
-.circle-outer {
-  background-color: #e5dffc;
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
-  opacity: 0.5;
-}
-
-.circle-inner {
-  background-color: #d5ccf8;
-  width: 80%;
-  height: 80%;
-  left: 10%;
-  top: 10%;
-  opacity: 0.5;
-}
-
-.book-showcase {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 220px;
-  height: 330px;
-  perspective: 1000px;
-  z-index: 10;
-}
-
-.book-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background-color: transparent;
-  box-shadow: 0 15px 35px rgba(21, 24, 117, 0.1);
-  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.book-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
-  background-color: #f8f9fc;
-}
-
-.placeholder-img {
-  font-size: 3rem;
-  color: #dcdcdc;
-}
-
-.card-left {
-  transform: translateX(-40px) scale(0.85);
-  z-index: 1;
-  opacity: 0.7;
-  filter: blur(2px);
-}
-
-.card-right {
-  transform: translateX(40px) scale(0.85);
-  z-index: 2;
-  opacity: 0.7;
-  filter: blur(2px);
-}
-
-.card-center {
-  transform: translateX(0) scale(1);
-  z-index: 3;
-  box-shadow: 0 20px 40px rgba(21, 24, 117, 0.2);
-}
-
-.book-showcase:hover .card-left {
-  transform: translateX(-130px) scale(0.9) rotate(-6deg);
-  opacity: 1;
-  filter: blur(0);
-  box-shadow: -10px 20px 30px rgba(21, 24, 117, 0.15);
-}
-
-.book-showcase:hover .card-right {
-  transform: translateX(130px) scale(0.9) rotate(6deg);
-  opacity: 1;
-  filter: blur(0);
-  box-shadow: 10px 20px 30px rgba(21, 24, 117, 0.15);
-}
-
-.book-showcase:hover .card-center {
-  transform: translateY(-15px) scale(1.05);
-  box-shadow: 0 30px 50px rgba(21, 24, 117, 0.25);
-}
-
-.off-badge {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  background-color: #00bef0;
-  color: #ffffff;
-  width: 6.5rem;
-  height: 6.5rem;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1.1;
-  box-shadow: 0 4px 15px rgba(0, 190, 240, 0.3);
-  z-index: 20;
-}
-
-.off-badge span:last-child {
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.latest-products {
-  padding: 4rem 0 2rem 0;
-  background-color: #ffffff;
-}
-
-.promo-section {
-  padding: 2rem 0 10rem 0;
-}
-
-.products-container {
-  max-width: 1280px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.section-title {
-  color: #151875;
-  font-size: 2.2rem;
-  text-align: center;
-  margin-bottom: 3.5rem;
-  font-weight: 800;
-}
-
-.status-message.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  font-size: 1.1rem;
-  color: #7d4cd4;
-  padding: 4rem 0;
-  font-weight: 600;
-}
-
-.status-message.loading i {
-  font-size: 2.2rem;
-}
-
-.products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
-  justify-content: center;
-  gap: 2.5rem;
-}
-
-.product-card {
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(21, 24, 117, 0.03);
-  border: 1px solid #eae8f5;
-  padding: 1.2rem;
-  gap: 1.2rem;
-  transition: all 0.3s ease;
-}
-
-.product-card:hover {
-  box-shadow: 0 10px 30px rgba(21, 24, 117, 0.06);
-  transform: translateY(-4px);
-  border-color: #d5ccf8;
-}
-
-.product-image-box {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  background-color: #f8f9fc;
-  border-radius: 12px;
-  display: flex;
+  min-height: 490px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr);
   align-items: center;
-  justify-content: center;
-  color: #dcdcdc;
-  font-size: 3.5rem;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: 1.5rem 0 5rem;
+  padding: clamp(2rem, 6vw, 5rem);
   overflow: hidden;
-  transition: background-color 0.3s ease;
+  border-radius: 2rem;
+  background: linear-gradient(120deg, #f1f8f2 0%, #e5f2e9 58%, #d8ecdf 100%);
 }
-
-.product-card:hover .product-image-box {
-  background-color: #f3f0ff;
-  color: #d5ccf8;
-}
-
-.image-link {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-  text-decoration: none;
-}
-
-.product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  border-radius: 8px;
-}
-
-.product-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 0 0.5rem;
-  flex: 1;
-}
-
-.product-details {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  margin-right: 1rem;
-}
-
-.product-title-link {
-  text-decoration: none;
-  color: #151875;
-  transition: color 0.2s ease;
-}
-
-.product-title-link:hover {
-  color: #7d4cd4;
-}
-
-.product-name {
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.product-author {
-  color: #8a8fb9;
-  font-size: 0.85rem;
-  margin-top: 0.4rem;
-}
-
-.product-author strong {
-  color: #4a405c;
-  font-weight: 500;
-}
-
-.product-prices {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-}
-
-.current-price {
-  color: #3f509e;
+.home-hero-content { position: relative; z-index: 1; display: flex; max-width: 610px; flex-direction: column; align-items: flex-start; gap: 0; text-align: left; }
+.eyebrow {
+  margin: 0 0 .9rem;
+  color: var(--store-primary);
+  font-size: .76rem;
   font-weight: 800;
-  font-size: 1.1rem;
-  white-space: nowrap;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-
-.old-price {
-  color: #9096b2;
-  text-decoration: line-through;
-  font-size: 0.9rem;
-  margin-right: 0.5rem; /* mały odstęp od nowej ceny */
+.home-hero h1 {
+  max-width: 650px;
+  margin: 0;
+  color: var(--store-forest);
+  font-size: clamp(2.5rem, 5vw, 4.65rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
 }
-
-.current-price.discounted {
-  color: #fb2e86; /* Czerwony/Różowy kolor promocji */
+.home-hero-description { max-width: 510px; margin: 1.35rem 0 0; color: var(--store-text-muted); font-size: 1.08rem; line-height: 1.75; }
+.home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.15rem; margin-top: 1.7rem; }
+.primary-button, .banner-button {
+  display: inline-flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  padding: .8rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  background: var(--store-primary);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
 }
+.primary-button:hover, .banner-button:hover { transform: translateY(-2px); background: var(--store-primary-hover); }
+.primary-button span, .banner-button span, .catalog-link span { display: inline-block; font-size: 1.55rem; line-height: .7; transition: transform .2s ease; }
+.primary-button:hover span, .banner-button:hover span, .catalog-link:hover span { transform: translateX(3px); }
+.text-link, .catalog-link { color: var(--store-forest); font-weight: 800; text-decoration: none; }
+.text-link:hover, .catalog-link:hover { color: var(--store-primary); }
+.home-hero-note { display: flex; align-items: center; gap: .6rem; margin-top: 2.2rem; color: var(--store-text-muted); font-size: .88rem; }
+.note-icon { color: #b27928; font-size: 1.1rem; }
+.home-hero-art { position: relative; display: grid; min-height: 350px; place-items: center; }
+.art-orbit { position: absolute; aspect-ratio: 1; border: 1px solid rgba(20,103,79,.14); border-radius: 50%; }
+.orbit-one { width: min(100%, 370px); }
+.orbit-two { width: min(83%, 305px); }
+.game-stack { position: relative; width: min(70%, 260px); aspect-ratio: .74; transform: rotate(-5deg); }
+.game-card { position: absolute; width: 76%; height: 83%; padding: .16rem; overflow: hidden; border-radius: 1.2rem; background: white; box-shadow: 0 20px 50px rgba(23,60,48,.15); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change: transform; }
+.game-card img { width: 100%; height: 100%; border-radius: .8rem; object-fit: cover; }
+.game-card-back { top: 5%; right: -14%; transform: rotate(12deg); opacity: .8; }
+.game-card-front { top: 12%; left: 0; transform: rotate(-3deg); }
+.home-hero-art:hover .game-card-front { transform: rotate(-1deg) translate3d(-6px,-8px,0) scale(1.035); box-shadow: 0 26px 56px rgba(23,60,48,.2); }
+.home-hero-art:hover .game-card-back { transform: rotate(16deg) translate3d(9px,3px,0); }
+.game-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #4a8d69; background: linear-gradient(145deg,#e7f3eb,#cde6d5); font-size: 4rem; }
 
-@media (max-width: 1100px) {
-  .hero-title {
-    font-size: 2.6rem;
-  }
-  
-  .circles-group {
-    width: 25rem;
-    height: 25rem;
-  }
-}
 
-@media (max-width: 850px) {
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .hero-left {
-    margin-bottom: 3.75rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .hero-description {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 600px) {
-  .hero-title {
-    font-size: 2.25rem;
-  }
-
-  .circles-group {
-    width: 18.75rem;
-    height: 18.75rem;
-  }
-  
-  .book-showcase {
-    width: 140px;
-    height: 210px;
-  }
-
-  .card-left { transform: translateX(-20px) scale(0.85); }
-  .card-right { transform: translateX(20px) scale(0.85); }
-
-  .book-showcase:hover .card-left {
-    transform: translateX(-80px) scale(0.9) rotate(-6deg);
-  }
-
-  .book-showcase:hover .card-right {
-    transform: translateX(80px) scale(0.9) rotate(6deg);
-  }
-
-  .products-grid {
-    grid-template-columns: minmax(260px, 320px);
-  }
-
-  .section-title {
-    font-size: 2rem;
-  }
-}
+.floating-die { position: absolute; right: 6%; bottom: 8%; display: grid; width: 54px; height: 54px; place-content: center; border-radius: 14px; color: var(--store-primary); background: white; box-shadow: 0 12px 30px rgba(23,60,48,.12); font-size: .9rem; line-height: .8; transform: rotate(12deg); transition: transform .3s ease, box-shadow .3s ease; }
+.home-hero-art:hover .floating-die { transform: rotate(4deg) translateY(-5px); box-shadow: 0 18px 34px rgba(23,60,48,.18); }
+.featured-section { margin: 0 0 5rem; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.7rem; }
+.section-heading .eyebrow { margin-bottom: .6rem; }
+.section-heading h2, .closing-banner h2 { margin: 0; color: var(--store-forest); font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+.catalog-link { flex: 0 0 auto; padding-bottom: .35rem; }
+.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
+.product-card { min-width: 0; overflow: hidden; border-radius: 1.2rem; background: var(--store-surface); transition: transform .2s ease, box-shadow .2s ease; }
+.product-card:hover, .product-card:focus-within { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(23,60,48,.13); }
+.product-image { position: relative; display: block; height: 290px; overflow: hidden; border-radius: 1.2rem; background: linear-gradient(145deg,#f3f7f2,#eaf2eb); }
+.product-image img { width: 100%; height: 100%; padding: .8rem; object-fit: contain; transition: transform .35s ease; }
+.product-card:hover .product-image img, .product-card:focus-within .product-image img { transform: scale(1.045); }
+.discount-badge { position: absolute; top: .8rem; left: .8rem; padding: .35rem .65rem; border-radius: 999px; color: #fff; background: var(--store-primary); font-size: .75rem; font-weight: 800; }
+.product-copy { padding: .95rem .2rem .35rem; }
+.product-author { margin: 0 0 .25rem; color: var(--store-text-muted); font-size: .78rem; }
+.product-name { display: block; min-height: 2.7em; color: var(--store-forest); font-weight: 800; line-height: 1.35; text-decoration: none; }
+.product-name:hover { color: var(--store-primary); }
+.product-prices { display: flex; align-items: baseline; gap: .55rem; margin-top: .55rem; }
+.product-prices strong { color: var(--store-forest); font-size: 1.05rem; }
+.old-price { color: #829287; font-size: .83rem; text-decoration: line-through; }
+.product-skeleton { padding: .2rem; }
+.skeleton-image { height: 290px; border-radius: 1.2rem; background: linear-gradient(100deg,#eff4ef 20%,#e0ebe2 38%,#eff4ef 56%); background-size: 200% 100%; animation: shimmer 1.15s ease infinite; }
+.skeleton-line { width: 75%; height: 12px; margin: 1rem .2rem .55rem; border-radius: 20px; background: #e4ede5; }
+.skeleton-line.short { width: 42%; margin-top: 0; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.load-error, .empty-state { padding: 2rem; border-radius: 1rem; color: var(--store-text-muted); background: var(--store-mint-soft); text-align: center; }
+.retry-button { padding: .55rem .95rem; border: 0; border-radius: 999px; color: white; background: var(--store-primary); font-weight: 800; }
+.closing-banner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 5rem; padding: clamp(1.8rem,4vw,3rem); border-radius: 1.6rem; background: var(--store-mint-soft); }
+.closing-banner .eyebrow { margin-bottom: .6rem; }
+.closing-banner h2 { max-width: 650px; font-size: clamp(1.55rem,2.8vw,2.25rem); }
+@media (max-width: 900px) { .home-hero { grid-template-columns: minmax(0,1.1fr) minmax(260px,.8fr); gap: 1rem; padding: 2.5rem; } .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .product-image { height: 260px; } .skeleton-image { height: 260px; } }
+@media (max-width: 640px) { .home-page { width: min(100% - 1.5rem,1320px); } .home-hero { grid-template-columns: 1fr; margin-top: .75rem; margin-bottom: 3.5rem; padding: 2rem 1.4rem 1rem; } .home-hero h1 { font-size: clamp(2.4rem,12vw,3.8rem); } .home-hero-art { min-height: 300px; }  .section-heading { align-items: start; flex-direction: column; } .catalog-link { padding: 0; } .product-grid { gap: .75rem; } .product-image { height: clamp(190px,54vw,260px); } .closing-banner { align-items: start; flex-direction: column; margin-bottom: 3.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 </style>

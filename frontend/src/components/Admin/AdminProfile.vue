@@ -441,7 +441,7 @@ onMounted(async () => {
 
 <style scoped>
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -449,7 +449,7 @@ onMounted(async () => {
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -462,7 +462,7 @@ onMounted(async () => {
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -470,7 +470,7 @@ onMounted(async () => {
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -482,7 +482,7 @@ onMounted(async () => {
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
 }
 
@@ -513,7 +513,7 @@ onMounted(async () => {
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -527,7 +527,7 @@ onMounted(async () => {
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -538,15 +538,15 @@ onMounted(async () => {
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
-  background-color: #fdf2f6;
+  background-color: #fff2ec;
 }
 
 .icon {
@@ -563,7 +563,7 @@ onMounted(async () => {
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
   cursor: default !important;
@@ -582,7 +582,7 @@ onMounted(async () => {
   border-radius: 16px;
   padding: 2.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   position: relative;
 }
 
@@ -599,7 +599,7 @@ onMounted(async () => {
   border-radius: 16px;
   z-index: 10;
   font-size: 1.2rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
 }
 
@@ -607,14 +607,14 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   margin-bottom: 2.5rem;
 }
 
 .profile-avatar {
   width: 80px;
   height: 80px;
-  background-color: #151875;
+  background-color: #17443a;
   color: #ffffff;
   font-size: 2.2rem;
   font-weight: 700;
@@ -623,7 +623,7 @@ onMounted(async () => {
   justify-content: center;
   border-radius: 50%;
   margin-right: 1.5rem;
-  box-shadow: 0 4px 10px rgba(21, 24, 117, 0.2);
+  box-shadow: 0 4px 10px rgba(23, 68, 58, 0.2);
 }
 
 .profile-title {
@@ -632,15 +632,15 @@ onMounted(async () => {
 
 .profile-title h2 {
   font-size: 1.8rem;
-  color: #151875;
+  color: #17443a;
   margin: 0 0 0.2rem 0;
   font-weight: 700;
 }
 
 .admin-badge {
   display: inline-block;
-  background-color: #fdf2f6;
-  color: #fb2e86;
+  background-color: #fff2ec;
+  color: #b85432;
   font-size: 0.8rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
@@ -651,13 +651,13 @@ onMounted(async () => {
 }
 
 .email-text {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   margin: 0;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -672,9 +672,9 @@ onMounted(async () => {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 12px rgba(22, 118, 95, 0.2);
 }
 
 .btn-primary:disabled {
@@ -684,7 +684,7 @@ onMounted(async () => {
 
 .section-title {
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
 }
@@ -697,8 +697,8 @@ onMounted(async () => {
 }
 
 .details-section.is-editing-mode {
-  background-color: #fbfbfe;
-  border: 1px dashed #d5ccf8;
+  background-color: #f8fcfa;
+  border: 1px dashed #cce8da;
 }
 
 .details-grid {
@@ -717,7 +717,7 @@ onMounted(async () => {
 
 .detail-label {
   font-size: 0.9rem;
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -747,24 +747,24 @@ onMounted(async () => {
 }
 
 .detail-input:hover:not(:disabled) {
-  border-color: #b5b8cf;
+  border-color: #bdcec5;
 }
 
 .detail-input:focus {
   background-color: #ffffff;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.15);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.15);
 }
 
 .detail-input::placeholder {
-  color: #c4c7d6;
+  color: #c7d5cd;
   font-weight: 400;
 }
 
 .detail-input.input-disabled {
-  background-color: #f6f5ff;
-  color: #8a8fb9;
-  border-color: #eae8f5;
+  background-color: #edf8f2;
+  color: #637a70;
+  border-color: #dfede6;
   cursor: not-allowed;
 }
 
@@ -772,10 +772,10 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #fbfbfe;
+  background-color: #f8fcfa;
   padding: 1.5rem;
   border-radius: 12px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .security-info {
@@ -784,10 +784,10 @@ onMounted(async () => {
 }
 
 .password-form-card {
-  background-color: #fbfbfe;
+  background-color: #f8fcfa;
   padding: 2rem;
   border-radius: 12px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   margin-top: 1rem;
 }
 
@@ -799,7 +799,7 @@ onMounted(async () => {
 
 .btn-outline {
   background-color: transparent;
-  color: #151875;
+  color: #17443a;
   border: 1px solid #dcdcdc;
   padding: 0.7rem 1.4rem;
   border-radius: 8px;
@@ -810,7 +810,7 @@ onMounted(async () => {
 }
 
 .btn-outline:hover {
-  border-color: #8a8fb9;
+  border-color: #637a70;
   background-color: #ffffff;
 }
 

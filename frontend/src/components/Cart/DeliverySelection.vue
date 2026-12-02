@@ -108,25 +108,25 @@ const selectMethod = (method) => {
 }
 
 .delivery-card-option:hover {
-  border-color: #3f509e;
-  background-color: #f8f9ff;
+  border-color: #16765f;
+  background-color: #f1f8f4;
 }
 
 .delivery-card-option.active {
-  border-color: #3f509e;
-  background-color: #f6f5ff;
-  box-shadow: 0 2px 8px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  background-color: #edf8f2;
+  box-shadow: 0 2px 8px rgba(22, 118, 95, 0.1);
 }
 
 .delivery-option-icon {
   font-size: 1.1rem;
-  color: #3f509e;
+  color: #16765f;
 }
 
 .delivery-option-name {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
 }
 
 .delivery-action-zone {
@@ -153,7 +153,7 @@ const selectMethod = (method) => {
 .delivery-option-price {
   position: absolute;
   font-size: 0.85rem;
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 600;
   opacity: 0;
   transform: translateY(5px);
@@ -175,13 +175,13 @@ const selectMethod = (method) => {
 }
 
 .delivery-card-option.active .delivery-option-price {
-  color: #3f509e;
+  color: #16765f;
 }
 
 .checked-badge {
   position: absolute;
   background: #ffffff;
-  color: #7e4cd4;
+  color: #237a61;
   border-radius: 50%;
   font-size: 0.95rem;
   display: flex;

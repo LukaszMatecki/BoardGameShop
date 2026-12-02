@@ -57,7 +57,7 @@ public class ForgotPasswordController(
         }
 
         var resetLink = $"{frontendUrl}/reset-password?token={encodedToken}&email={encodedEmail}";
-        var subject = "Sklep Kotika - Resetowanie hasła";
+        var subject = "Sklep Planszarnia - Resetowanie hasła";
         
         var messageBody = $@"
             <div style=""background-color: #f9fafb; padding: 50px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;"">
@@ -66,7 +66,7 @@ public class ForgotPasswordController(
                         <h2 style=""color: #111827; font-size: 24px; font-weight: 700; margin: 0 0 20px 0;"">Reset hasła</h2>
                         <p style=""color: #4b5563; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0; text-align: left;"">
                             Witaj,<br><br>
-                            Otrzymaliśmy prośbę o zmianę hasła do Twojego konta w sklepie <strong>Kotika</strong>. Kliknij poniższy przycisk, aby ustawić nowe hasło.
+                            Otrzymaliśmy prośbę o zmianę hasła do Twojego konta w sklepie <strong>Planszarnia</strong>. Kliknij poniższy przycisk, aby ustawić nowe hasło.
                         </p>
                         <a href=""{resetLink}"" style=""display: inline-block; background-color: #3f509e; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; padding: 14px 32px; border-radius: 8px;"">Zresetuj hasło</a>
                         <p style=""color: #9ca3af; font-size: 14px; line-height: 1.5; margin: 30px 0 0 0; text-align: left; border-top: 1px solid #e5e7eb; padding-top: 20px;"">
@@ -100,7 +100,7 @@ public class ForgotPasswordController(
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(smtpUser, "Sklep Kotika"),
+                From = new MailAddress(smtpUser, "Sklep Planszarnia"),
                 Subject = subject,
                 Body = messageBody,
                 IsBodyHtml = true,

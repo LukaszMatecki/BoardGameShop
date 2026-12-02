@@ -80,7 +80,7 @@ const handleSubmit = async () => {
               <i class="fa-solid fa-envelope icon"></i>
               <div>
                 <h4>Email Us</h4>
-                <p>shop@kotika.com</p>
+                <p>shop@planszarnia.pl</p>
               </div>
             </div>
             <div class="detail-item">
@@ -157,15 +157,15 @@ const handleSubmit = async () => {
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
 
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fbfbfe;
+  font-family: "Nunito Sans", sans-serif;
+  background-color: #f8fcfa;
   color: #150e24;
   min-height: 100vh;
   padding-bottom: 8rem;
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -178,7 +178,7 @@ const handleSubmit = async () => {
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -186,7 +186,7 @@ const handleSubmit = async () => {
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -198,7 +198,7 @@ const handleSubmit = async () => {
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #14674f;
   font-weight: 600;
 }
 
@@ -221,23 +221,23 @@ const handleSubmit = async () => {
   border-radius: 16px;
   padding: 2.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .info-card {
-  background-color: #fbfbfe;
-  border: 1px solid #d5ccf8;
+  background-color: #f8fcfa;
+  border: 1px solid #cce8da;
 }
 
 .section-title {
   font-size: 1.5rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
 }
 
 .info-text {
-  color: #4a405c;
+  color: #4a5d54;
   line-height: 1.6;
   margin-bottom: 2.5rem;
 }
@@ -256,21 +256,21 @@ const handleSubmit = async () => {
 
 .detail-item .icon {
   font-size: 1.5rem;
-  color: #3f509e;
+  color: #16765f;
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
 
 .detail-item h4 {
   margin: 0 0 0.3rem 0;
-  color: #151875;
+  color: #17443a;
   font-size: 1.1rem;
   font-weight: 600;
 }
 
 .detail-item p {
   margin: 0;
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.95rem;
 }
 
@@ -299,8 +299,8 @@ const handleSubmit = async () => {
 
 .custom-input:focus {
   background-color: #ffffff;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
 }
 
 .custom-input.textarea {
@@ -309,7 +309,7 @@ const handleSubmit = async () => {
 }
 
 .primary-btn {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   width: 100%;
@@ -326,9 +326,9 @@ const handleSubmit = async () => {
 }
 
 .primary-btn:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(46, 59, 117, 0.2);
+  box-shadow: 0 6px 15px rgba(17, 89, 67, 0.2);
 }
 
 @media (max-width: 900px) {

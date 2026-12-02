@@ -272,10 +272,10 @@ const downloadInvoice = async () => {
     doc.text("Seller:", 18, 48)
     doc.setFontSize(10)
     doc.setTextColor(80)
-    doc.text("Sklep Kotika", 18, 55)
+    doc.text("Sklep Planszowo", 18, 55)
     doc.text("Stefana Banacha 22, Lodz, Poland", 18, 60)
     doc.text("Tel: +48 591 182 321", 18, 65)
-    doc.text("Email: shop@kotika.com", 18, 70)
+    doc.text("Email: shop@planszarnia.pl", 18, 70)
     doc.text("90-238 Lodz", 18, 75)
     doc.text("NIP: 1234567890", 18, 80)
 
@@ -376,7 +376,7 @@ const downloadInvoice = async () => {
 
     doc.setFontSize(9)
     doc.setTextColor(...colGrayText)
-    doc.text("Document generated electronically. Thank you for shopping at Kotika store!", 105, 280, { align: 'center' })
+    doc.text("Document generated electronically. Thank you for shopping at Planszowo store!", 105, 280, { align: 'center' })
 
     doc.save(`Invoice_${finalOrderId.value}.pdf`)
   } catch (err) {
@@ -570,8 +570,8 @@ onMounted(async () => {
               <h4
                 class="mb-4"
                 style="
-                  color: #151875;
-                  border-bottom: 1px solid #eae8f5;
+                  color: #17443a;
+                  border-bottom: 1px solid #dfede6;
                   padding-bottom: 12px;
                 "
               >
@@ -588,13 +588,13 @@ onMounted(async () => {
                 <span style="flex: 1; text-align: center"
                   >x{{ item.ilosc }}</span
                 >
-                <span style="flex: 1; text-align: right; color: #4a405c"
+                <span style="flex: 1; text-align: right; color: #4a5d54"
                   >{{ (item.product.cenaPoPromocji || 0).toFixed(2) }} PLN</span
                 >
               </div>
               <div
                 class="summary-line total-line mt-4 pt-4"
-                style="border-top: 2px dashed #c2c6e2"
+                style="border-top: 2px dashed #d0e0d8"
               >
                 <span>Total Paid:</span>
                 <span class="total-price">PLN {{ finalOrderTotal }}</span>
@@ -693,7 +693,7 @@ onMounted(async () => {
   max-height: 90vh;
   background-color: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(74, 64, 92, 0.15);
+  box-shadow: 0 10px 30px rgba(74, 93, 84, 0.15);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -701,8 +701,8 @@ onMounted(async () => {
 
 .modal-header {
   padding: 1.5rem 2rem;
-  background-color: #fbfbfe;
-  border-bottom: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-bottom: 1px solid #dfede6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -710,7 +710,7 @@ onMounted(async () => {
 
 .modal-header h2 {
   font-size: 1.4rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin: 0;
 }
@@ -719,7 +719,7 @@ onMounted(async () => {
   background: none;
   border: none;
   font-size: 1.8rem;
-  color: #8a8fb9;
+  color: #637a70;
   cursor: pointer;
   line-height: 1;
 }
@@ -732,22 +732,22 @@ onMounted(async () => {
 
 .section-subtitle {
   font-size: 1.2rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin-bottom: 0.25rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #fbfbfe;
+  border-bottom: 1px solid #f8fcfa;
 }
 
 .section-hint {
   font-size: 0.95rem;
-  color: #8a8fb9;
+  color: #637a70;
   margin: 0;
 }
 
 .summary-box {
-  background: #fbfbfe;
-  border: 1px solid #eae8f5;
+  background: #f8fcfa;
+  border: 1px solid #dfede6;
   border-radius: 8px;
   padding: 1.75rem;
 }
@@ -760,12 +760,12 @@ onMounted(async () => {
 
 .summary-item .label {
   font-weight: 600;
-  color: #4a405c;
+  color: #4a5d54;
   margin-bottom: 0.2rem;
 }
 
 .summary-item .value {
-  color: #151875;
+  color: #17443a;
   line-height: 1.4;
 }
 
@@ -784,10 +784,10 @@ onMounted(async () => {
 }
 
 .payment-details-box {
-  background: #f8f9ff;
+  background: #f1f8f4;
   padding: 1.75rem;
   border-radius: 8px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .row-flex {
@@ -798,9 +798,9 @@ onMounted(async () => {
 .info-box {
   background: white;
   padding: 16px;
-  border-left: 4px solid #3f509e;
+  border-left: 4px solid #16765f;
   font-size: 0.95rem;
-  color: #151875;
+  color: #17443a;
 }
 
 .card-form input {
@@ -826,14 +826,14 @@ onMounted(async () => {
 }
 
 .payment-card-option:hover {
-  border-color: #3f509e;
-  background-color: #f8f9ff;
+  border-color: #16765f;
+  background-color: #f1f8f4;
 }
 
 .payment-card-option.active {
-  border-color: #3f509e;
-  background-color: #f6f5ff;
-  box-shadow: 0 2px 8px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  background-color: #edf8f2;
+  box-shadow: 0 2px 8px rgba(22, 118, 95, 0.1);
 }
 
 .payment-content-main {
@@ -845,13 +845,13 @@ onMounted(async () => {
 
 .payment-option-icon {
   font-size: 1.8rem;
-  color: #3f509e;
+  color: #16765f;
 }
 
 .payment-option-name {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
 }
 
 .checked-badge {
@@ -859,7 +859,7 @@ onMounted(async () => {
   top: -8px;
   right: -8px;
   background: #ffffff;
-  color: #7e4cd4;
+  color: #237a61;
   border-radius: 50%;
   font-size: 1.2rem;
   display: flex;
@@ -897,7 +897,7 @@ onMounted(async () => {
 }
 
 .btn-apply {
-  background-color: #151875;
+  background-color: #17443a;
   color: white;
   border: none;
   border-radius: 8px;
@@ -908,7 +908,7 @@ onMounted(async () => {
 }
 
 .btn-apply:hover:not(:disabled) {
-  background-color: #3f509e;
+  background-color: #16765f;
 }
 
 .btn-apply:disabled {
@@ -919,7 +919,7 @@ onMounted(async () => {
 .discount-line {
   font-size: 1rem;
   font-weight: 600;
-  color: #151875;
+  color: #17443a;
 }
 
 .discount-price {
@@ -928,7 +928,7 @@ onMounted(async () => {
 
 .order-summary-box {
   background-color: #f8f8fd;
-  border: 1px dashed #c2c6e2;
+  border: 1px dashed #d0e0d8;
   border-radius: 12px;
 }
 
@@ -941,19 +941,19 @@ onMounted(async () => {
 .total-line {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   margin-bottom: 0;
 }
 
 .total-price {
-  color: #fb2e86;
+  color: #14674f;
   font-size: 1.4rem;
 }
 
 .modal-footer {
   padding: 1.5rem 2.5rem;
-  background-color: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-top: 1px solid #dfede6;
   display: flex;
   justify-content: flex-end;
   gap: 1.25rem;
@@ -970,23 +970,23 @@ onMounted(async () => {
 }
 
 .btn-primary {
-  background-color: #fb2e86;
+  background-color: #14674f;
   color: white;
   border: none;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #e02473;
+  background-color: #0e543f;
 }
 
 .btn-secondary {
   background-color: white;
-  color: #4a405c;
-  border: 1px solid #eae8f5;
+  color: #4a5d54;
+  border: 1px solid #dfede6;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #f1eff8;
+  background-color: #edf8f2;
 }
 
 button:disabled {
@@ -1014,13 +1014,13 @@ button:disabled {
 }
 
 .success-header-content h3 {
-  color: #151875;
+  color: #17443a;
   margin-top: 16px;
   margin-bottom: 8px;
 }
 
 .order-number-text {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.15rem;
 }
 
@@ -1029,7 +1029,7 @@ button:disabled {
   border-left: 4px solid #f59e0b;
   border-radius: 8px;
   padding: 1.75rem;
-  color: #4a405c;
+  color: #4a5d54;
 }
 
 .alert-title {

@@ -31,13 +31,7 @@
   justify-content: center;
   background-color: #ffffff;
   color: #150e24;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   padding: 2rem;
   box-sizing: border-box;
 }
@@ -87,7 +81,7 @@
 
 .error-description {
   font-size: 1.25rem;
-  color: #4a405c;
+  color: #4a5d54;
   line-height: 1.6;
   max-width: 450px;
   margin: 0 0 2.5rem 0;
@@ -95,7 +89,7 @@
 
 .action-btn {
   display: inline-flex;
-  background-color: #7d4cd4;
+  background-color: #237a61;
   color: #ffffff;
   padding: 1.25rem 2.5rem;
   border-radius: 4px;

@@ -6,6 +6,7 @@ import { handleErrors } from "../../../errors/ErrorHandler.js"
 import ErrorCard from "../../../errors/ErrorCard.vue"
 import { useAlerts } from "@/components/alerts/useAlerts.js"
 import { addToCart } from "@/components/Cart/cartLogic.js"
+import { language } from "@/i18n.js"
 
 const route = useRoute()
 const router = useRouter()
@@ -40,6 +41,15 @@ const isAdmin = computed(() => {
     return false
   }
 })
+
+const ratingValue = (value) => Math.max(0, Math.min(5, Number(value) || 0))
+const ratingFill = (value) => ratingValue(value) * 20 + "%"
+const starFillPercent = (value, star) => Math.round(Math.max(0, Math.min(1, ratingValue(value) - star + 1)) * 100)
+const formatRating = (value) => ratingValue(value).toLocaleString(language.value==="pl"?"pl-PL":"en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const reviewCountLabel=(count)=>{const n=Math.max(0,Number(count)||0);if(!n)return "";if(language.value==="en")return n+(n===1?" review":" reviews");if(n===1)return "1 opinia";const d=n%10,d2=n%100;return d>=2&&d<=4&&(d2<12||d2>14)?n+" opinie":n+" opinii"}
+const ratingAriaLabel = (product) => Number(product.liczbaOpinii) > 0
+  ? (language.value === "en" ? "Rating " + formatRating(product.sredniaOcena) + " out of 5" : "Ocena " + formatRating(product.sredniaOcena) + " na 5")
+  : (language.value === "en" ? "This game has no ratings yet" : "Ta gra nie ma jeszcze ocen")
 
 watch(
   () => route.query.search,
@@ -101,7 +111,7 @@ const toggleWishlist = async (product) => {
   if (!token) {
     showAlert({
       type: "warning",
-      message: "Please log in to add products to your wishlist.",
+      message: "Zaloguj się, aby dodać grę do ulubionych.",
       position: "top-right",
       duration: 5000,
     })
@@ -117,7 +127,7 @@ const toggleWishlist = async (product) => {
       wishlistProductIds.value.delete(product.idProduktu)
       showAlert({
         type: "success",
-        message: "Product removed from wishlist!",
+        message: "Usunięto grę z ulubionych.",
         position: "top-right",
       })
     } else {
@@ -125,12 +135,12 @@ const toggleWishlist = async (product) => {
       wishlistProductIds.value.add(product.idProduktu)
       showAlert({
         type: "success",
-        message: "Product added to wishlist!",
+        message: "Dodano grę do ulubionych.",
         position: "top-right",
       })
     }
   } catch (error) {
-    const errorMsg = error.response?.data?.error || "Failed to update wishlist."
+    const errorMsg = error.response?.data?.error || "Nie udało się zmienić ulubionych."
     showAlert({ type: "error", message: errorMsg, position: "top-right" })
   } finally {
     isWishlistActionLoading.value = null
@@ -218,21 +228,12 @@ const handleAdd = async (product) => {
       </div>
     </div>
 
-    <div v-if="isLoading" class="status-message loading container">
-      <i class="fa-solid fa-spinner fa-spin"></i> Loading catalog...
-    </div>
-
-    <ErrorCard
-      v-else-if="fetchError"
-      :message="fetchError.message"
-      @retry="loadData"
-    />
-
-    <div v-else class="shop-layout container">
+    <div class="shop-layout container">
       <aside class="filters-sidebar">
         <div class="filter-card">
           <h3 class="filter-title">Categories</h3>
           <div class="filter-options">
+            <div v-if="isLoading&&!categories.length" class="filter-skeleton-list" aria-hidden="true"><span v-for="line in 4" :key="line"></span></div>
             <label
               class="custom-checkbox"
               v-for="cat in categories"
@@ -244,14 +245,15 @@ const handleAdd = async (product) => {
                 v-model="selectedCategories"
               />
               <span class="checkmark"></span>
-              <span class="label-text">{{ cat.nazwaKategorii }}</span>
+              <span class="label-text">{{ $t(cat.nazwaKategorii) }}</span>
             </label>
           </div>
         </div>
 
-        <div class="filter-card" v-if="tags.length > 0">
+        <div class="filter-card" v-if="tags.length>0||isLoading">
           <h3 class="filter-title">Tags</h3>
           <div class="filter-options">
+            <div v-if="isLoading&&!tags.length" class="filter-skeleton-list" aria-hidden="true"><span v-for="line in 3" :key="line"></span></div>
             <label
               class="custom-checkbox"
               v-for="tag in tags"
@@ -263,7 +265,7 @@ const handleAdd = async (product) => {
                 v-model="selectedTags"
               />
               <span class="checkmark"></span>
-              <span class="label-text">{{ tag.nazwaTagu }}</span>
+              <span class="label-text">{{ $t(tag.nazwaTagu) }}</span>
             </label>
           </div>
         </div>
@@ -315,8 +317,14 @@ const handleAdd = async (product) => {
         </div>
       </aside>
 
-      <section class="products-list">
-        <div v-if="filteredProducts.length === 0" class="no-results">
+      <section class="products-list" aria-live="polite">
+        <div v-if="isLoading" class="product-skeleton-grid" :aria-label="$t('Loading catalog...')">
+          <article v-for="card in 6" :key="card" class="product-skeleton-card" aria-hidden="true">
+            <span class="skeleton-cover"></span><span class="skeleton-line skeleton-line--wide"></span>
+            <span class="skeleton-line skeleton-line--medium"></span><span class="skeleton-line"></span>
+          </article></div>
+        <ErrorCard v-else-if="fetchError" :message="fetchError.message" @retry="loadData" />
+        <div v-else-if="filteredProducts.length===0" class="no-results">
           <div class="no-results-icon">
             <i class="fa-solid fa-box-open"></i>
           </div>
@@ -339,6 +347,7 @@ const handleAdd = async (product) => {
           </button>
         </div>
 
+        <div v-else class="products-list">
         <div
           class="product-card"
           v-for="item in filteredProducts"
@@ -374,13 +383,21 @@ const handleAdd = async (product) => {
                   </span>
                 </h2>
                 <p class="product-author">
-                  Designed by
+                  Projektant
                   <strong>{{ item.autorImie }} {{ item.autorNazwisko }}</strong>
                   <span class="dot-separator" v-if="item.dataWydania">•</span>
-                  <span class="publish-date" v-if="item.dataWydania">{{
-                    item.dataWydania
-                  }}</span>
+                  <span class="publish-date" v-if="item.dataWydania">{{ item.dataWydania }}</span>
                 </p>
+                <div class="product-rating">
+                  <div class="rating-stars" role="img" :aria-label="ratingAriaLabel(item)">
+                    <span v-for="star in 5" :key="star" class="rating-star">
+                      <span class="rating-star-base" aria-hidden="true">☆</span>
+                      <span class="rating-star-fill" :style="{ clipPath: 'inset(0 ' + (100 - starFillPercent(item.sredniaOcena, star)) + '% 0 0)' }" aria-hidden="true">★</span>
+                    </span>
+                  </div>
+                  <strong v-if="Number(item.liczbaOpinii) > 0" class="rating-value">{{ formatRating(item.sredniaOcena) }}</strong>
+                  <span v-if="Number(item.liczbaOpinii)>0" class="rating-count">{{ reviewCountLabel(item.liczbaOpinii) }}</span>
+                </div>
               </div>
               <div class="price-wrap">
               <template v-if="item.promocjaWProc > 0">
@@ -397,7 +414,7 @@ const handleAdd = async (product) => {
 
             <div class="product-tags">
               <span class="tag" v-for="tag in item.tagi" :key="tag.idTagu">
-                {{ tag.nazwaTagu }}
+                {{ $t(tag.nazwaTagu) }}
               </span>
             </div>
 
@@ -405,13 +422,13 @@ const handleAdd = async (product) => {
               {{
                 item.opis
                   ? item.opis
-                  : "Experience the magic of this incredible piece. Detailed description coming soon, but we promise it's worth it."
+                  : "Opis tej gry nie został jeszcze dodany."
               }}
             </p>
 
             <div class="product-actions">
               <button v-on:click="handleAdd(item)" class="action-btn cart-btn">
-                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                <i class="fa-solid fa-cart-shopping"></i> Dodaj do koszyka
               </button>
               <div class="secondary-actions">
                 <button
@@ -422,8 +439,8 @@ const handleAdd = async (product) => {
                   }"
                   :title="
                     wishlistProductIds.has(item.idProduktu)
-                      ? 'Remove from Wishlist'
-                      : 'Add to Wishlist'
+                      ? 'Usuń z ulubionych'
+                      : 'Dodaj do ulubionych'
                   "
                   @click="toggleWishlist(item)"
                   :disabled="isWishlistActionLoading === item.idProduktu"
@@ -451,6 +468,7 @@ const handleAdd = async (product) => {
             </div>
           </div>
         </div>
+        </div>
       </section>
     </div>
   </main>
@@ -458,8 +476,8 @@ const handleAdd = async (product) => {
 
 <style scoped>
 .shop-page {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fbfbfe;
+  font-family: inherit;
+  background-color: #f8fcfa;
   color: #150e24;
   padding: 10rem 0 13rem 0;
 }
@@ -477,11 +495,11 @@ const handleAdd = async (product) => {
   align-items: flex-end;
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
 }
 
 .page-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
@@ -489,13 +507,13 @@ const handleAdd = async (product) => {
 }
 
 .results-count {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1rem;
   margin: 0;
 }
 
 .results-count strong {
-  color: #151875;
+  color: #17443a;
   font-weight: 600;
 }
 
@@ -503,7 +521,7 @@ const handleAdd = async (product) => {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: #4a405c;
+  color: #4a5d54;
   font-weight: 500;
 }
 
@@ -518,7 +536,7 @@ const handleAdd = async (product) => {
   font-weight: 500;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23151875%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2317443a%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem top 50%;
   background-size: 0.65rem auto;
@@ -527,7 +545,7 @@ const handleAdd = async (product) => {
 .status-message.loading {
   text-align: center;
   font-size: 1.2rem;
-  color: #7d4cd4;
+  color: #237a61;
   padding: 5rem 0;
 }
 
@@ -537,7 +555,7 @@ const handleAdd = async (product) => {
   background-color: #ffffff;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -546,7 +564,7 @@ const handleAdd = async (product) => {
 .no-results-icon {
   width: 80px;
   height: 80px;
-  background-color: #f3f0ff;
+  background-color: #eaf7f1;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -556,23 +574,23 @@ const handleAdd = async (product) => {
 
 .no-results-icon i {
   font-size: 2.5rem;
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .no-results h3 {
-  color: #151875;
+  color: #17443a;
   font-size: 1.4rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
 }
 
 .no-results p {
-  color: #8a8fb9;
+  color: #637a70;
   margin-bottom: 2rem;
 }
 
 .clear-filters-btn {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: white;
   border: none;
   padding: 0.8rem 2rem;
@@ -583,7 +601,7 @@ const handleAdd = async (product) => {
 }
 
 .clear-filters-btn:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
 }
 
 .shop-layout {
@@ -604,11 +622,11 @@ const handleAdd = async (product) => {
   padding: 1.5rem;
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .filter-title {
-  color: #3f509e;
+  color: #16765f;
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -628,13 +646,13 @@ const handleAdd = async (product) => {
   gap: 12px;
   cursor: pointer;
   user-select: none;
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.95rem;
   transition: color 0.2s ease;
 }
 
 .custom-checkbox:hover {
-  color: #3f509e;
+  color: #16765f;
 }
 
 .custom-checkbox input {
@@ -654,8 +672,8 @@ const handleAdd = async (product) => {
 }
 
 .custom-checkbox input:checked ~ .checkmark {
-  background-color: #3f509e;
-  border-color: #3f509e;
+  background-color: #16765f;
+  border-color: #16765f;
 }
 
 .custom-checkbox input:checked ~ .checkmark::after {
@@ -683,7 +701,7 @@ const handleAdd = async (product) => {
   top: 50%;
   transform: translateY(-50%);
   font-size: 0.8rem;
-  color: #8a8fb9;
+  color: #637a70;
   pointer-events: none;
 }
 
@@ -700,11 +718,11 @@ const handleAdd = async (product) => {
 }
 
 .filter-input:focus {
-  border-color: #7d4cd4;
+  border-color: #237a61;
 }
 
 .price-separator {
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .search-wrapper {
@@ -716,7 +734,7 @@ const handleAdd = async (product) => {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .filter-input.with-icon {
@@ -738,7 +756,7 @@ const handleAdd = async (product) => {
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   padding: 1.5rem;
   gap: 2rem;
 }
@@ -746,13 +764,13 @@ const handleAdd = async (product) => {
 .product-card:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
   transform: translateY(-3px);
-  border-color: #d5ccf8;
+  border-color: #cce8da;
 }
 
 .product-image-box {
   width: 200px;
   height: 300px;
-  background-color: #f8f9fc;
+  background-color: #f4f8f5;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -795,7 +813,7 @@ const handleAdd = async (product) => {
 }
 
 .product-name {
-  color: #151875;
+  color: #17443a;
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0 0 0.3rem 0;
@@ -805,7 +823,7 @@ const handleAdd = async (product) => {
 }
 
 .product-author {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.95rem;
   margin: 0;
 }
@@ -821,19 +839,19 @@ const handleAdd = async (product) => {
 }
 
 .current-price {
-  color: #151875;
+  color: #17443a;
   font-size: 1.4rem;
   font-weight: 700;
 }
 
 .current-price small {
   font-size: 0.9rem;
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 500;
 }
 
 .old-price {
-  color: #9096b2;
+  color: #899b91;
   text-decoration: line-through;
   font-size: 1rem;
   font-weight: 500;
@@ -841,7 +859,7 @@ const handleAdd = async (product) => {
 }
 
 .current-price.discounted {
-  color: #fb2e86;
+  color: var(--store-primary);
 }
 
 .product-tags {
@@ -852,8 +870,8 @@ const handleAdd = async (product) => {
 }
 
 .tag {
-  background-color: #f3f0ff;
-  color: #7d4cd4;
+  background-color: #eaf7f1;
+  color: #237a61;
   font-size: 0.75rem;
   padding: 0.3rem 0.8rem;
   border-radius: 6px;
@@ -863,7 +881,7 @@ const handleAdd = async (product) => {
 }
 
 .product-description {
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0 0 1.5rem 0;
@@ -881,7 +899,7 @@ const handleAdd = async (product) => {
 }
 
 .cart-btn {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.8rem;
@@ -898,7 +916,7 @@ const handleAdd = async (product) => {
 }
 
 .cart-btn:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
 }
 
@@ -911,8 +929,8 @@ const handleAdd = async (product) => {
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background-color: #3f509e;
-  border: 1px solid #eae8f5;
+  background-color: #16765f;
+  border: 1px solid #dfede6;
   color: #fff;
   display: flex;
   align-items: center;
@@ -923,28 +941,28 @@ const handleAdd = async (product) => {
 }
 
 .icon-btn:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
 }
 
 /* WISHLIST STYLE AND ANIMATION */
 .wishlist-btn {
   background-color: #ffffff;
-  color: #8a8fb9;
-  border: 1px solid #eae8f5;
+  color: #637a70;
+  border: 1px solid #dfede6;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .wishlist-btn:hover:not(:disabled) {
-  background-color: #fff0f6;
-  border-color: #fbcce0;
-  color: #fb2e86;
+  background-color: var(--store-mint);
+  border-color: var(--store-mint);
+  color: var(--store-primary);
   transform: translateY(-2px) scale(1.05);
 }
 
 .wishlist-btn.is-active {
-  background-color: #fff0f6;
-  border-color: #fbcce0;
-  color: #fb2e86;
+  background-color: var(--store-mint);
+  border-color: var(--store-mint);
+  color: var(--store-primary);
 }
 
 .wishlist-btn.is-active i.fa-solid {
@@ -955,8 +973,8 @@ const handleAdd = async (product) => {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
-  background-color: #f8f9fc;
-  color: #7d4cd4;
+  background-color: #f4f8f5;
+  color: #237a61;
 }
 
 @keyframes heart-pop {
@@ -988,7 +1006,7 @@ const handleAdd = async (product) => {
 }
 
 .product-title-link:hover {
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .badge-hidden {
@@ -1050,4 +1068,41 @@ const handleAdd = async (product) => {
     gap: 1.5rem;
   }
 }
+.product-card { border: 0; }
+.icon-btn, .wishlist-btn { border: 0; }
+.wishlist-btn:hover:not(:disabled), .wishlist-btn.is-active { background-color: var(--store-mint); color: var(--store-primary); }
+.current-price.discounted { color: var(--store-primary); }
+.product-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.5rem; color: var(--store-text-muted); font-size: 0.82rem; }
+.product-rating .rating-stars { font-size: 0.92rem; }
+.rating-stars { position: relative; display: inline-block; color: #d9e5dd; letter-spacing: 0.08em; line-height: 1; white-space: nowrap; }
+.rating-stars-track { display: block; color: #d9e5dd; }
+.rating-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #e5a93a; white-space: nowrap; }
+.rating-value { color: var(--store-forest); font-weight: 800; }
+.rating-count{color:var(--store-text-muted)}
+.product-skeleton-grid{display:grid;gap:1rem}
+.product-skeleton-card{display:grid;grid-template-columns:8rem 1fr;gap:.65rem 1rem;min-height:10rem;padding:1rem;background:#fff;border-radius:1rem;box-shadow:0 10px 28px rgba(23,60,48,.045)}
+.skeleton-cover{grid-row:span 3;min-height:8rem;border-radius:.7rem}
+.skeleton-line,.skeleton-cover,.filter-skeleton-list span{display:block;background:linear-gradient(100deg,#edf3ef 20%,#f8fbf9 40%,#edf3ef 60%);background-size:220% 100%;animation:catalog-shimmer 1.25s ease-in-out infinite}
+.skeleton-line{width:70%;height:.8rem;margin-top:.4rem;border-radius:999px}.skeleton-line--wide{width:92%;height:1rem}.skeleton-line--medium{width:56%}
+.filter-skeleton-list{display:grid;gap:.65rem;padding:.35rem 0}.filter-skeleton-list span{height:.8rem;border-radius:999px}
+@keyframes catalog-shimmer{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton-line,.skeleton-cover,.filter-skeleton-list span{animation:none}}
+@media(max-width:650px){.product-skeleton-card{grid-template-columns:1fr}.skeleton-cover{grid-row:auto;height:12rem}}
+.status-message.loading { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 2.75rem 0; font-size: 0.92rem; }
+.status-message.loading i { font-size: 0.82rem; }
+.rating-stars { position: relative; display: block; width: 5em; height: 1em; flex: 0 0 5em; line-height: 1; vertical-align: middle; }
+.rating-stars-track, .rating-stars-fill { position: absolute; inset: 0; display: flex; width: 100%; height: 100%; overflow: hidden; }
+.rating-stars-track { color: #d9e5dd; }
+.rating-stars-fill { color: #e5a93a; }
+.rating-stars svg { display: block; flex: 0 0 1em; width: 1em; height: 1em; fill: currentColor; }
+.rating-stars{position:relative;display:inline-flex;align-items:center;gap:.04em;width:auto;height:1em;flex:0 0 auto;line-height:1;white-space:nowrap}.rating-star{position:relative;display:inline-block;width:1em;height:1em;flex:0 0 1em;line-height:1}.rating-star-base,.rating-star-fill{position:absolute;inset:0;display:block;width:100%;height:100%;fill:currentColor}.rating-star-base{color:#d9e5dd}.rating-star-fill{color:#e5a93a;pointer-events:none}
+.rating-stars{display:inline-flex;align-items:center;gap:.04em;width:auto;height:auto;flex:0 0 auto;line-height:1;white-space:nowrap;vertical-align:middle}.rating-star{position:relative;display:inline-grid;place-items:center;width:1.15em;height:1.15em;flex:0 0 1.15em;line-height:1;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;font-size:1em}.rating-star-base,.rating-star-fill{display:block;width:100%;height:100%;font-size:1.08em;line-height:1;text-align:center;white-space:nowrap}.rating-star-base{color:#d9e5dd}.rating-star-fill{position:absolute;inset:0;overflow:hidden;color:#e5a93a;pointer-events:none}
+.filter-card { background: transparent; border: 0; box-shadow: none; }
+.filters-sidebar { padding: .8rem 1.2rem; gap: 0; border: 0; border-radius: 1.25rem; background: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); }
+.filter-card { padding: 1.2rem .25rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.shop-page { --catalog-card-surface: #ffffff; }
+.filters-sidebar, .product-card { background-color: var(--catalog-card-surface); }
+.price-inputs .currency { left: auto; right: .7rem; }
+.price-inputs .filter-input { padding: .7rem 2.5rem .7rem .75rem; text-align: left; }
+.price-inputs .filter-input::placeholder { text-align: left; }
 </style>
