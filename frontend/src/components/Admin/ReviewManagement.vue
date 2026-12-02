@@ -199,7 +199,7 @@ onMounted(loadReviews)
               <div v-if="filteredReviews.length === 0" class="empty-state">
                 <i
                   class="fa-regular fa-comment-dots"
-                  style="font-size: 3rem; color: #8a8fb9; margin-bottom: 1rem"
+                  style="font-size: 3rem; color: #637a70; margin-bottom: 1rem"
                 ></i>
                 <p>No reviews found.</p>
               </div>
@@ -226,7 +226,7 @@ onMounted(loadReviews)
                         v-for="n in 5"
                         :key="n"
                         :style="{
-                          color: n <= review.ocena ? '#ffc416' : '#eae8f5',
+                          color: n <= review.ocena ? '#ffc416' : '#dfede6',
                         }"
                         >★</span
                       >
@@ -289,7 +289,7 @@ onMounted(loadReviews)
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css");
 
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -297,7 +297,7 @@ onMounted(loadReviews)
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -310,7 +310,7 @@ onMounted(loadReviews)
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -318,7 +318,7 @@ onMounted(loadReviews)
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -330,7 +330,7 @@ onMounted(loadReviews)
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
 }
 
@@ -346,7 +346,7 @@ onMounted(loadReviews)
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -360,7 +360,7 @@ onMounted(loadReviews)
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -371,15 +371,15 @@ onMounted(loadReviews)
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
 }
 
 .icon {
@@ -396,7 +396,7 @@ onMounted(loadReviews)
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
   cursor: default !important;
@@ -428,7 +428,7 @@ onMounted(loadReviews)
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   position: relative;
   margin-bottom: 2rem;
 }
@@ -439,14 +439,14 @@ onMounted(loadReviews)
   align-items: center;
   min-height: 300px;
   font-size: 1.2rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
   gap: 12px;
 }
 
 .loader-circle {
   border: 3px solid #f3f3f3;
-  border-top: 3px solid #3f509e;
+  border-top: 3px solid #16765f;
   border-radius: 50%;
   width: 24px;
   height: 24px;
@@ -469,7 +469,7 @@ onMounted(loadReviews)
   background: white;
   padding: 1.25rem;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(21, 24, 117, 0.05);
+  box-shadow: 0 10px 30px rgba(23, 68, 58, 0.05);
   margin-bottom: 2rem;
   border: 1px solid #f0f0f5;
 }
@@ -483,7 +483,7 @@ onMounted(loadReviews)
 .search-wrapper i {
   position: absolute;
   left: 15px;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .search-wrapper input {
@@ -491,14 +491,14 @@ onMounted(loadReviews)
   padding: 12px 12px 12px 45px;
   border: 1px solid #eee;
   border-radius: 12px;
-  background: #f8f9ff;
+  background: #f1f8f4;
   transition: all 0.3s;
 }
 
 .search-wrapper input:focus {
   background: white;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
   outline: none;
 }
 
@@ -520,9 +520,9 @@ onMounted(loadReviews)
 }
 
 .action-btn.add {
-  background: #3f509e;
+  background: #16765f;
   color: white;
-  box-shadow: 0 8px 20px rgba(63, 80, 158, 0.3);
+  box-shadow: 0 8px 20px rgba(22, 118, 95, 0.3);
 }
 
 .action-btn:hover {
@@ -532,7 +532,7 @@ onMounted(loadReviews)
 
 .catalog-header h2 {
   font-size: 1.5rem;
-  color: #151875;
+  color: #17443a;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -541,8 +541,8 @@ onMounted(loadReviews)
 
 .count-tag {
   font-size: 0.8rem;
-  background: #e1e1f9;
-  color: #3f509e;
+  background: #dfede6;
+  color: #16765f;
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -619,8 +619,8 @@ onMounted(loadReviews)
 }
 
 .icon-btn.edit {
-  background: #f0f2f8;
-  color: #3f509e;
+  background: #f1f6f3;
+  color: #16765f;
 }
 
 .icon-btn.delete {
@@ -635,7 +635,7 @@ onMounted(loadReviews)
 .empty-state {
   padding: 4rem 2rem;
   text-align: center;
-  color: #8a8fb9;
+  color: #637a70;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -683,7 +683,7 @@ onMounted(loadReviews)
 
 .modal-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -692,14 +692,14 @@ onMounted(loadReviews)
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px;
@@ -707,8 +707,8 @@ onMounted(loadReviews)
   transition: all 0.2s;
 }
 .close-btn:hover {
-  background-color: #f6f5ff;
-  color: #151875;
+  background-color: #edf8f2;
+  color: #17443a;
 }
 
 .modal-body {
@@ -717,8 +717,8 @@ onMounted(loadReviews)
 
 .modal-footer {
   padding: 1rem 1.5rem;
-  background-color: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background-color: #f8fcfa;
+  border-top: 1px solid #dfede6;
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -726,7 +726,7 @@ onMounted(loadReviews)
 
 .btn-text {
   background: transparent;
-  color: #8a8fb9;
+  color: #637a70;
   border: none;
   font-weight: 600;
   cursor: pointer;
@@ -734,12 +734,12 @@ onMounted(loadReviews)
   border-radius: 8px;
 }
 .btn-text:hover {
-  color: #151875;
-  background-color: #f6f5ff;
+  color: #17443a;
+  background-color: #edf8f2;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -753,9 +753,9 @@ onMounted(loadReviews)
   gap: 8px;
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 12px rgba(22, 118, 95, 0.2);
 }
 
 .confirm-box {
@@ -764,7 +764,7 @@ onMounted(loadReviews)
 
 .confirm-text {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   margin: 0;
   line-height: 1.5;
 }
@@ -800,24 +800,24 @@ onMounted(loadReviews)
 
 .review-product {
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   font-size: 1rem;
 }
 
 .review-user {
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
-  background: #f6f5ff;
+  background: #edf8f2;
   padding: 2px 8px;
   border-radius: 4px;
 }
 
 .review-date {
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .review-text {
-  color: #4a405c;
+  color: #4a5d54;
   margin: 0;
   font-style: italic;
   line-height: 1.5;

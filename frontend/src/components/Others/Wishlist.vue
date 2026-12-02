@@ -32,7 +32,7 @@ const removeFromWishlist = async (productId) => {
     
     showAlert({
       type: 'success',
-      message: 'Product removed from wishlist!',
+      message: 'Usunięto grę z ulubionych.',
       position: 'top-right',
     });
     
@@ -40,7 +40,7 @@ const removeFromWishlist = async (productId) => {
     handleErrors(error, fetchError);
     showAlert({
       type: 'error',
-      message: fetchError.value?.message || 'Failed to remove product from wishlist.',
+      message: fetchError.value?.message || 'Nie udało się usunąć gry z ulubionych.',
       position: 'top-right',
     });
     }
@@ -57,11 +57,11 @@ onMounted(() => {
   <div class="page-wrapper">
     <div class="header-banner">
       <div class="container">
-        <h1 class="header-title">Your Wishlist</h1>
+        <h1 class="header-title">Ulubione</h1>
         <p class="breadcrumbs">
           Home
           <span class="dot-separator">•</span>
-          <span class="active-page">Wishlist</span>
+          <span class="active-page">Ulubione</span>
         </p>
       </div>
     </div>
@@ -69,7 +69,7 @@ onMounted(() => {
     <div class="container main-content">
       <Transition name="page-fade" mode="out-in">
         <div v-if="isLoading" class="status-message loading" key="loading">
-          <i class="fa-solid fa-spinner fa-spin"></i> Loading wishlist...
+          <i class="fa-solid fa-spinner fa-spin"></i> Ładowanie ulubionych…
         </div>
 
         <ErrorCard
@@ -94,7 +94,7 @@ onMounted(() => {
                   <router-link :to="`/products/${item.productId}`" class="product-title-link">{{ item.nazwaProduktu }}</router-link>
                 </h3>
                 <span class="product-author">
-                  By
+                  Projektant
                   <strong>
                     {{ item.autorImie }} {{ item.autorNazwisko }}
                   </strong>
@@ -106,10 +106,10 @@ onMounted(() => {
                   {{ item.cena?.toFixed(2) ?? '0.00' }} <small>PLN</small>
                 </p>
                 <div class="action-buttons">
-                  <button class="cart-btn" v-on:click="handleAdd(item)" title="Add to Cart">
+                  <button class="cart-btn" v-on:click="handleAdd(item)" title="Dodaj do koszyka">
                     <i class="fa-solid fa-cart-shopping"></i>
                   </button>
-                  <button class="remove-btn" title="Remove from Wishlist" @click="removeFromWishlist(item.productId)">
+                  <button class="remove-btn" title="Usuń z ulubionych" @click="removeFromWishlist(item.productId)">
                     <i class="fa-solid fa-trash-can"></i>
                   </button>
                 </div>
@@ -122,8 +122,8 @@ onMounted(() => {
           <div class="empty-icon-wrap">
             <i class="fa-regular fa-heart"></i>
           </div>
-          <h3>Your wishlist is empty</h3>
-          <p>Looks like you haven't added anything yet. Start exploring our catalog!</p>
+          <h3>Nie masz jeszcze ulubionych gier</h3>
+          <p>Dodaj gry do ulubionych, aby łatwo do nich wrócić.</p>
         </div>
       </Transition>
     </div>
@@ -134,15 +134,15 @@ onMounted(() => {
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
 
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fbfbfe;
+  font-family: inherit;
+  background-color: #f8fcfa;
   color: #150e24;
   min-height: 100vh;
   padding-bottom: 8rem;
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -155,7 +155,7 @@ onMounted(() => {
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -163,7 +163,7 @@ onMounted(() => {
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -175,7 +175,7 @@ onMounted(() => {
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #14674f;
   font-weight: 600;
 }
 
@@ -192,13 +192,13 @@ onMounted(() => {
   justify-content: center;
   gap: 1rem;
   font-size: 1.1rem;
-  color: #7d4cd4;
+  color: #237a61;
   padding: 8rem 0;
   font-weight: 600;
 }
 
 .status-message.loading i {
-  font-size: 2.2rem;
+  font-size: 1.1rem;
 }
 
 .wishlist-items-grid {
@@ -213,24 +213,24 @@ onMounted(() => {
   flex-direction: column;
   background-color: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(21, 24, 117, 0.03);
+  box-shadow: 0 8px 25px rgba(23, 68, 58, 0.03);
   overflow: hidden;
   transition: all 0.3s ease;
-  border: 1px solid #f0eefa;
+  border: 1px solid #edf7f2;
   padding: 1.2rem;
   gap: 1.2rem;
 }
 
 .product-card:hover {
-  box-shadow: 0 12px 30px rgba(21, 24, 117, 0.08);
+  box-shadow: 0 12px 30px rgba(23, 68, 58, 0.08);
   transform: translateY(-4px);
-  border-color: #d5ccf8;
+  border-color: #cce8da;
 }
 
 .product-image-box {
   width: 100%;
   aspect-ratio: 5 / 7;
-  background-color: #f8f9fc;
+  background-color: #f4f8f5;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -272,7 +272,7 @@ onMounted(() => {
 }
 
 .product-title {
-  color: #151875;
+  color: #17443a;
   font-size: 1.2rem;
   font-weight: 700;
   margin: 0;
@@ -290,11 +290,11 @@ onMounted(() => {
 }
 
 .product-title-link:hover {
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .product-author {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.9rem;
 }
 
@@ -304,11 +304,11 @@ onMounted(() => {
   align-items: center;
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px dashed #eae8f5;
+  border-top: 1px dashed #dfede6;
 }
 
 .current-price {
-  color: #151875;
+  color: #17443a;
   font-size: 1.4rem;
   font-weight: 800;
   margin: 0;
@@ -317,7 +317,7 @@ onMounted(() => {
 .current-price small {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .action-buttons {
@@ -340,12 +340,12 @@ onMounted(() => {
 }
 
 .cart-btn {
-  background: #3f509e;
+  background: #16765f;
   color: #ffffff;
 }
 
 .cart-btn:hover {
-  background: #2e3b75;
+  background: #115943;
   transform: scale(1.05);
 }
 
@@ -367,8 +367,8 @@ onMounted(() => {
   padding: 5rem 2rem;
   background: #ffffff;
   border-radius: 16px;
-  border: 1px solid #f0eefa;
-  box-shadow: 0 8px 25px rgba(21, 24, 117, 0.02);
+  border: 1px solid #edf7f2;
+  box-shadow: 0 8px 25px rgba(23, 68, 58, 0.02);
   width: 100%;
   max-width: 800px;
 }
@@ -376,7 +376,7 @@ onMounted(() => {
 .empty-icon-wrap {
   width: 80px;
   height: 80px;
-  background: #f3f0ff;
+  background: #eaf7f1;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -386,17 +386,17 @@ onMounted(() => {
 
 .empty-state i {
   font-size: 2.5rem;
-  color: #7d4cd4;
+  color: #237a61;
 }
 
 .empty-state h3 {
-  color: #151875;
+  color: #17443a;
   font-size: 1.5rem;
   margin: 0 0 0.8rem 0;
 }
 
 .empty-state p {
-  color: #8a8fb9;
+  color: #637a70;
   margin: 0;
   font-size: 1rem;
 }
@@ -439,4 +439,11 @@ onMounted(() => {
     grid-template-columns: 1fr;
   }
 }
+.product-card, .product-image-box, .cart-btn, .remove-btn { border: 0; }
+.active-page { color: var(--store-primary); }
+.page-fade-enter-active, .page-fade-leave-active { transition: opacity 0.18s ease, transform 0.18s ease; }
+.page-fade-enter-from { opacity: 0; transform: translateY(3px); }
+.page-fade-leave-to { opacity: 0; transform: translateY(-3px); }
+.status-message.loading { gap: 0.45rem; padding: 2.75rem 0; font-size: 0.92rem; }
+.status-message.loading i { font-size: 0.82rem; }
 </style>

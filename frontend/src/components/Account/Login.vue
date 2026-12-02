@@ -123,8 +123,8 @@ const handleLogin = async () => {
 
 <style scoped>
 .auth-page {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fbfbfe;
+  font-family: "Nunito Sans", sans-serif;
+  background-color: #f8fcfa;
   color: #150e24;
   min-height: 100vh;
   display: flex;
@@ -149,15 +149,15 @@ const handleLogin = async () => {
   background: #ffffff;
   padding: 3.5rem;
   border-radius: 20px;
-  box-shadow: 0 12px 32px rgba(21, 24, 117, 0.06);
-  border: 1px solid rgba(234, 232, 245, 0.8);
+  box-shadow: 0 12px 32px rgba(23, 68, 58, 0.06);
+  border: 1px solid rgba(223, 237, 230, 0.8);
   width: 100%;
   max-width: 480px;
   text-align: center;
 }
 
 .form-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
@@ -165,7 +165,7 @@ const handleLogin = async () => {
 }
 
 .form-subtitle {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.95rem;
   margin-bottom: 2.5rem;
 }
@@ -195,8 +195,8 @@ const handleLogin = async () => {
 
 .custom-input:focus {
   background-color: #ffffff;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
 }
 
 .forgot-password-wrap {
@@ -206,18 +206,18 @@ const handleLogin = async () => {
 }
 
 .text-link {
-  color: #8a8fb9;
+  color: #637a70;
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.2s ease;
 }
 
 .text-link:hover {
-  color: #3f509e;
+  color: #16765f;
 }
 
 .primary-btn {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   width: 100%;
@@ -233,24 +233,24 @@ const handleLogin = async () => {
 }
 
 .primary-btn:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(46, 59, 117, 0.2);
+  box-shadow: 0 6px 15px rgba(17, 89, 67, 0.2);
 }
 
 .register-text {
   margin-top: 2.5rem;
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.95rem;
 }
 
 .strong-link {
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
 }
 
 .strong-link:hover {
-  color: #2e3b75;
+  color: #115943;
 }
 
 @media (max-width: 650px) {

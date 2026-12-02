@@ -468,7 +468,7 @@ onMounted(loadUsers)
 
 <style scoped>
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -476,7 +476,7 @@ onMounted(loadUsers)
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -489,7 +489,7 @@ onMounted(loadUsers)
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -497,7 +497,7 @@ onMounted(loadUsers)
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -509,7 +509,7 @@ onMounted(loadUsers)
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
 }
 
@@ -525,7 +525,7 @@ onMounted(loadUsers)
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -539,7 +539,7 @@ onMounted(loadUsers)
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -550,15 +550,15 @@ onMounted(loadUsers)
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
 }
 
 .icon {
@@ -570,7 +570,7 @@ onMounted(loadUsers)
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
   cursor: default !important;
@@ -604,14 +604,14 @@ onMounted(loadUsers)
   align-items: center;
   min-height: 300px;
   font-size: 1.2rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
   gap: 12px;
 }
 
 .loader-circle {
   border: 3px solid #f3f3f3;
-  border-top: 3px solid #3f509e;
+  border-top: 3px solid #16765f;
   border-radius: 50%;
   width: 24px;
   height: 24px;
@@ -635,7 +635,7 @@ onMounted(loadUsers)
   background: white;
   padding: 1.25rem;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(21, 24, 117, 0.05);
+  box-shadow: 0 10px 30px rgba(23, 68, 58, 0.05);
   margin-bottom: 2rem;
   border: 1px solid #f0f0f5;
 }
@@ -649,7 +649,7 @@ onMounted(loadUsers)
 .search-wrapper i {
   position: absolute;
   left: 15px;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .search-wrapper input {
@@ -657,21 +657,21 @@ onMounted(loadUsers)
   padding: 12px 12px 12px 45px;
   border: 1px solid #eee;
   border-radius: 12px;
-  background: #f8f9ff;
+  background: #f1f8f4;
   transition: all 0.3s;
 }
 
 .search-wrapper input:focus {
   background: white;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
   outline: none;
 }
 
 .filter-pills {
   display: flex;
   gap: 8px;
-  background: #f0f2f8;
+  background: #f1f6f3;
   padding: 5px;
   border-radius: 14px;
 }
@@ -691,7 +691,7 @@ onMounted(loadUsers)
 
 .pill-btn.active {
   background: white;
-  color: #3f509e;
+  color: #16765f;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
@@ -711,9 +711,9 @@ onMounted(loadUsers)
 }
 
 .action-btn.add {
-  background: #3f509e;
+  background: #16765f;
   color: white;
-  box-shadow: 0 8px 20px rgba(63, 80, 158, 0.3);
+  box-shadow: 0 8px 20px rgba(22, 118, 95, 0.3);
 }
 
 .disabled-btn {
@@ -723,7 +723,7 @@ onMounted(loadUsers)
 
 .catalog-header h2 {
   font-size: 1.5rem;
-  color: #151875;
+  color: #17443a;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -732,8 +732,8 @@ onMounted(loadUsers)
 
 .count-tag {
   font-size: 0.8rem;
-  background: #e1e1f9;
-  color: #3f509e;
+  background: #dfede6;
+  color: #16765f;
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -757,8 +757,8 @@ onMounted(loadUsers)
 }
 
 .user-row-card:hover:not(.soft-deleted) {
-  border-color: #3f509e;
-  box-shadow: 0 10px 25px rgba(63, 80, 158, 0.08);
+  border-color: #16765f;
+  box-shadow: 0 10px 25px rgba(22, 118, 95, 0.08);
   transform: scale(1.01);
 }
 
@@ -778,8 +778,8 @@ onMounted(loadUsers)
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #f0f2f8;
-  color: #3f509e;
+  background: #f1f6f3;
+  color: #16765f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -795,7 +795,7 @@ onMounted(loadUsers)
 
 .u-name {
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -804,7 +804,7 @@ onMounted(loadUsers)
 
 .u-email {
   font-size: 0.85rem;
-  color: #8a8fb9;
+  color: #637a70;
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -816,11 +816,11 @@ onMounted(loadUsers)
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  color: #4a405c;
+  color: #4a5d54;
 }
 
 .meta-item i {
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .badge {
@@ -878,10 +878,10 @@ onMounted(loadUsers)
 .empty-state {
   padding: 4rem 2rem;
   text-align: center;
-  color: #8a8fb9;
+  color: #637a70;
   background-color: #ffffff;
   border-radius: 12px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -919,7 +919,7 @@ onMounted(loadUsers)
 
 .modal-header {
   padding: 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -928,14 +928,14 @@ onMounted(loadUsers)
 .modal-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.2rem;
   cursor: pointer;
   padding: 4px;
@@ -944,8 +944,8 @@ onMounted(loadUsers)
 }
 
 .close-btn:hover {
-  background-color: #f6f5ff;
-  color: #151875;
+  background-color: #edf8f2;
+  color: #17443a;
 }
 
 .modal-body {
@@ -954,15 +954,15 @@ onMounted(loadUsers)
 
 .confirm-text {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   margin: 0;
   line-height: 1.5;
 }
 
 .modal-footer {
   padding: 1.2rem;
-  background: #fbfbfe;
-  border-top: 1px solid #eae8f5;
+  background: #f8fcfa;
+  border-top: 1px solid #dfede6;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
@@ -970,7 +970,7 @@ onMounted(loadUsers)
 
 .btn-text {
   background: transparent;
-  color: #8a8fb9;
+  color: #637a70;
   border: none;
   font-weight: 600;
   cursor: pointer;
@@ -979,12 +979,12 @@ onMounted(loadUsers)
 }
 
 .btn-text:hover {
-  color: #151875;
-  background-color: #f6f5ff;
+  color: #17443a;
+  background-color: #edf8f2;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -1000,9 +1000,9 @@ onMounted(loadUsers)
 }
 
 .btn-primary:hover {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 12px rgba(22, 118, 95, 0.2);
 }
 
 .btn-primary.btn-danger {
@@ -1137,7 +1137,7 @@ onMounted(loadUsers)
 
 .form-group label {
   font-size: 0.9rem;
-  color: #8a8fb9;
+  color: #637a70;
   font-weight: 700;
 }
 
@@ -1150,8 +1150,8 @@ onMounted(loadUsers)
 }
 
 .modal-input:focus {
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
 }
 
 @media (max-width: 400px) {

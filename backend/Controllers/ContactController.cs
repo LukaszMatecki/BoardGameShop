@@ -35,7 +35,7 @@ public class ContactController : ControllerBase
                 <div style='max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eae8f5;'>
                     
                     <h2 style='color: #151875; margin-top: 0; border-bottom: 2px solid #f6f5ff; padding-bottom: 15px;'>
-                        Nowa wiadomość - Sklep Kotika
+                        Nowa wiadomość - Sklep Planszarnia
                     </h2>
                     
                     <table style='width: 100%; border-collapse: collapse; margin-bottom: 25px;'>
@@ -62,7 +62,7 @@ public class ContactController : ControllerBase
                     </div>
                     
                     <div style='margin-top: 35px; padding-top: 15px; border-top: 1px solid #eae8f5; text-align: center; color: #a0a4c0; font-size: 12px;'>
-                        Wiadomość została wygenerowana automatycznie przez formularz kontaktowy na stronie Sklepu Kotika.<br>
+                        Wiadomość została wygenerowana automatycznie przez formularz kontaktowy na stronie Sklepu Planszarnia.<br>
                         Aby odpowiedzieć nadawcy, po prostu kliknij ""Odpowiedz"" w swoim programie pocztowym.
                     </div>
 
@@ -93,7 +93,7 @@ public class ContactController : ControllerBase
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(smtpUser, "Formularz Kotika"),
+                From = new MailAddress(smtpUser, "Formularz Planszarnia"),
                 Subject = subject,
                 Body = messageBody,
                 IsBodyHtml = true,

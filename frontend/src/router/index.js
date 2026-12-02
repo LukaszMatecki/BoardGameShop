@@ -154,6 +154,12 @@ const router = createRouter({
       component: () => import("../views/NotFoundView.vue"),
     },
   ],
+  scrollBehavior(to, from, savedPosition) {
+    if (to.hash) return { el: to.hash, behavior: "smooth" }
+    if (to.path !== from.path) return { top: 0, left: 0, behavior: "smooth" }
+    if (savedPosition) return savedPosition
+    return false
+  },
 })
 
 router.beforeEach((to, from, next) => {

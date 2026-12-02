@@ -37,7 +37,7 @@ const loadData = async () => {
 
     users.value = usersResponse.data.filter((user) => !user.czyUsuniety)
 
-    // Podgląd w konsoli (F12 -> zakładka Console) – zobaczysz strukturę danych z API
+    // Podgląd w konsoli (F12 -> zakładka Console), zobaczysz strukturę danych z API
     console.log("Pobrane tagi z API:", tagsResponse.data)
 
     // Obsługa sytuacji, gdy API owija tablicę w obiekt (np. { $values: [...] } lub { data: [...] })
@@ -570,7 +570,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 .styled-select {
   appearance: none;
   cursor: pointer;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151875' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317443a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px;
@@ -578,12 +578,12 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .btn-tag-promo {
-  background-color: #fb2e86 !important; /* Akcent dopasowany do aktywnej zakładki */
+  background-color: #b85432 !important; /* Akcent dopasowany do aktywnej zakładki */
 }
 
 .btn-tag-promo:hover:not(:disabled) {
   background-color: #d11e6b !important;
-  box-shadow: 0 4px 12px rgba(251, 46, 134, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(184, 84, 50, 0.2) !important;
 }
 
 .tag-badge {
@@ -593,7 +593,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 /* ========================================================================== */
 
 .page-wrapper {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -601,7 +601,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -614,7 +614,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -622,7 +622,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -634,7 +634,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
 }
 
@@ -650,7 +650,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -664,7 +664,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -675,15 +675,15 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
-  background-color: #fdf2f6;
+  background-color: #fff2ec;
 }
 
 .icon {
@@ -700,7 +700,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
   cursor: default !important;
@@ -734,7 +734,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   position: relative;
   margin-bottom: 2rem;
 }
@@ -745,19 +745,19 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   align-items: center;
   min-height: 300px;
   font-size: 1.2rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
   gap: 12px;
 }
 
 .action-card {
-  background-color: #fbfbfe;
-  border: 1px solid #d5ccf8;
+  background-color: #f8fcfa;
+  border: 1px solid #cce8da;
 }
 
 .section-title {
   font-size: 1.25rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
 }
@@ -799,7 +799,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.1rem;
   pointer-events: none;
   display: flex;
@@ -814,30 +814,30 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 .input-icon.right {
   right: 14px;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
 }
 
 .styled-input {
   width: 100%;
   padding: 0.8rem 1rem;
   background-color: #ffffff;
-  border: 2px solid #eae8f5;
+  border: 2px solid #dfede6;
   border-radius: 8px;
   outline: none;
   font-family: inherit;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   font-size: 1.1rem;
   transition: all 0.3s ease;
 }
 
 .styled-input:focus {
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
 }
 
 .styled-input::placeholder {
-  color: #c4c7d6;
+  color: #c7d5cd;
   font-weight: 500;
 }
 
@@ -881,11 +881,11 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .no-selection-text {
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .btn-primary {
-  background-color: #3f509e;
+  background-color: #16765f;
   color: #ffffff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -900,21 +900,21 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #2e3b75;
+  background-color: #115943;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(63, 80, 158, 0.2);
+  box-shadow: 0 4px 12px rgba(22, 118, 95, 0.2);
 }
 
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  background-color: #8a8fb9;
+  background-color: #637a70;
 }
 
 .btn-outline {
   background-color: #ffffff;
-  color: #151875;
-  border: 2px solid #eae8f5;
+  color: #17443a;
+  border: 2px solid #dfede6;
   padding: 0.8rem 1.6rem;
   border-radius: 8px;
   font-weight: 600;
@@ -927,8 +927,8 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .btn-outline:hover {
-  border-color: #3f509e;
-  color: #3f509e;
+  border-color: #16765f;
+  color: #16765f;
 }
 
 .list-header {
@@ -951,7 +951,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .search-input {
@@ -967,7 +967,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .search-input:focus {
-  border-color: #3f509e;
+  border-color: #16765f;
 }
 
 .custom-checkbox {
@@ -995,8 +995,8 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .custom-checkbox input:checked ~ .checkmark {
-  background-color: #3f509e;
-  border-color: #3f509e;
+  background-color: #16765f;
+  border-color: #16765f;
 }
 
 .custom-checkbox input:checked ~ .checkmark::after {
@@ -1008,7 +1008,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .users-container {
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   border-radius: 12px;
   overflow: hidden;
   background-color: #fafafc;
@@ -1018,7 +1018,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
   display: flex;
   align-items: center;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid #eae8f5;
+  border-bottom: 1px solid #dfede6;
   background-color: #ffffff;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -1030,24 +1030,24 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .user-row:hover:not(.header-row) {
-  background-color: #fbfbfe;
+  background-color: #f8fcfa;
 }
 
 .user-row.is-selected {
-  border-left-color: #3f509e;
+  border-left-color: #16765f;
   transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(63, 80, 158, 0.05);
+  box-shadow: 0 4px 12px rgba(22, 118, 95, 0.05);
   z-index: 1;
   position: relative;
 }
 
 .header-row {
-  background-color: #f8f9fc;
-  border-bottom: 2px solid #eae8f5;
+  background-color: #f4f8f5;
+  border-bottom: 2px solid #dfede6;
 }
 
 .header-text {
-  color: #4a405c;
+  color: #4a5d54;
   font-weight: 600;
 }
 
@@ -1086,14 +1086,14 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 
 .user-name {
   margin: 0 0 0.2rem 0;
-  color: #151875;
+  color: #17443a;
   font-weight: 600;
   font-size: 1.1rem;
 }
 
 .user-email {
   margin: 0;
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.95rem;
 }
 
@@ -1112,7 +1112,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 }
 
 .meta-value {
-  color: #4a405c;
+  color: #4a5d54;
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -1120,7 +1120,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
 .no-results {
   padding: 4rem 2rem;
   text-align: center;
-  color: #8a8fb9;
+  color: #637a70;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1192,7 +1192,7 @@ onMounted(loadData) // Zamienione z loadUsers na ogólne loadData
     text-align: left;
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px dashed #eae8f5;
+    border-top: 1px dashed #dfede6;
     width: 100%;
     flex-direction: row;
     align-items: center;

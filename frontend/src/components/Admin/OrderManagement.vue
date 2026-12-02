@@ -520,7 +520,7 @@ onMounted(loadUsers)
 
 <style scoped>
 .page-wrapper {
-  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   background-color: #ffffff;
   color: #150e24;
   min-height: 100vh;
@@ -528,7 +528,7 @@ onMounted(loadUsers)
 }
 
 .header-banner {
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
   padding: 3.5rem 0;
   width: 100%;
   margin-bottom: 3.5rem;
@@ -541,7 +541,7 @@ onMounted(loadUsers)
 }
 
 .header-title {
-  color: #151875;
+  color: #17443a;
   font-size: 2.2rem;
   font-weight: 800;
   margin: 0 0 0.5rem 0;
@@ -549,7 +549,7 @@ onMounted(loadUsers)
 }
 
 .breadcrumbs {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 1.05rem;
   font-weight: 500;
   margin: 0;
@@ -561,7 +561,7 @@ onMounted(loadUsers)
 }
 
 .active-page {
-  color: #fb2e86;
+  color: #b85432;
   font-weight: 600;
 }
 
@@ -577,7 +577,7 @@ onMounted(loadUsers)
   border-radius: 16px;
   padding: 1.5rem 1rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
 }
 
 .menu-list {
@@ -591,7 +591,7 @@ onMounted(loadUsers)
 
 .menu-list li {
   font-size: 1.05rem;
-  color: #4a405c;
+  color: #4a5d54;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -602,15 +602,15 @@ onMounted(loadUsers)
 }
 
 .menu-list li:hover:not(.divider) {
-  color: #151875;
-  background-color: #fbfbfe;
+  color: #17443a;
+  background-color: #f8fcfa;
   transform: translateX(4px);
 }
 
 .menu-list li.active {
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
-  background-color: #f6f5ff;
+  background-color: #edf8f2;
 }
 
 .icon {
@@ -621,7 +621,7 @@ onMounted(loadUsers)
 
 .divider {
   height: 1px;
-  background-color: #eae8f5;
+  background-color: #dfede6;
   margin: 1rem 0;
   padding: 0 !important;
 }
@@ -654,14 +654,14 @@ onMounted(loadUsers)
   align-items: center;
   min-height: 300px;
   font-size: 1.2rem;
-  color: #3f509e;
+  color: #16765f;
   font-weight: 600;
   gap: 12px;
 }
 
 .loader-circle {
   border: 3px solid #f3f3f3;
-  border-top: 3px solid #3f509e;
+  border-top: 3px solid #16765f;
   border-radius: 50%;
   width: 24px;
   height: 24px;
@@ -676,7 +676,7 @@ onMounted(loadUsers)
   background: white;
   padding: 1.25rem;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(21, 24, 117, 0.03);
+  box-shadow: 0 10px 30px rgba(23, 68, 58, 0.03);
   margin-bottom: 2rem;
   border: 1px solid #f0f0f5;
 }
@@ -690,7 +690,7 @@ onMounted(loadUsers)
 .search-wrapper i {
   position: absolute;
   left: 15px;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .search-wrapper input {
@@ -698,21 +698,21 @@ onMounted(loadUsers)
   padding: 12px 12px 12px 45px;
   border: 1px solid #eee;
   border-radius: 12px;
-  background: #f8f9ff;
+  background: #f1f8f4;
   transition: all 0.3s;
 }
 
 .search-wrapper input:focus {
   background: white;
-  border-color: #3f509e;
-  box-shadow: 0 0 0 4px rgba(63, 80, 158, 0.1);
+  border-color: #16765f;
+  box-shadow: 0 0 0 4px rgba(22, 118, 95, 0.1);
   outline: none;
 }
 
 .filter-pills {
   display: flex;
   gap: 8px;
-  background: #f0f2f8;
+  background: #f1f6f3;
   padding: 5px;
   border-radius: 14px;
 }
@@ -732,13 +732,13 @@ onMounted(loadUsers)
 
 .pill-btn.active {
   background: white;
-  color: #3f509e;
+  color: #16765f;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .catalog-header h2 {
   font-size: 1.5rem;
-  color: #151875;
+  color: #17443a;
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -747,8 +747,8 @@ onMounted(loadUsers)
 
 .count-tag {
   font-size: 0.8rem;
-  background: #e1e1f9;
-  color: #3f509e;
+  background: #dfede6;
+  color: #16765f;
   padding: 4px 12px;
   border-radius: 20px;
 }
@@ -763,19 +763,19 @@ onMounted(loadUsers)
   background: white;
   border-radius: 16px;
   border: 1px solid #f0f0f5;
-  box-shadow: 0 4px 12px rgba(21, 24, 117, 0.01);
+  box-shadow: 0 4px 12px rgba(23, 68, 58, 0.01);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
 
 .client-card:hover {
-  border-color: #cfd4ed;
-  box-shadow: 0 10px 25px rgba(63, 80, 158, 0.05);
+  border-color: #cbdcd2;
+  box-shadow: 0 10px 25px rgba(22, 118, 95, 0.05);
 }
 
 .client-card.is-expanded {
-  border-color: #3f509e;
-  box-shadow: 0 12px 30px rgba(63, 80, 158, 0.08);
+  border-color: #16765f;
+  box-shadow: 0 12px 30px rgba(22, 118, 95, 0.08);
 }
 
 .client-summary-row {
@@ -797,8 +797,8 @@ onMounted(loadUsers)
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #f0f2f8;
-  color: #3f509e;
+  background: #f1f6f3;
+  color: #16765f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -814,7 +814,7 @@ onMounted(loadUsers)
 
 .u-name {
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   font-size: 1.1rem;
   display: flex;
   align-items: center;
@@ -833,7 +833,7 @@ onMounted(loadUsers)
 
 .u-email {
   font-size: 0.88rem;
-  color: #8a8fb9;
+  color: #637a70;
 }
 .u-email i {
   margin-right: 4px;
@@ -854,7 +854,7 @@ onMounted(loadUsers)
 
 .stat-label {
   font-size: 0.78rem;
-  color: #8a8fb9;
+  color: #637a70;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   font-weight: 600;
@@ -863,11 +863,11 @@ onMounted(loadUsers)
 .stat-value {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #4a405c;
+  color: #4a5d54;
 }
 
 .stat-value.highlight {
-  color: #fb2e86;
+  color: #b85432;
   font-size: 1.1rem;
 }
 
@@ -886,9 +886,9 @@ onMounted(loadUsers)
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   background: white;
-  color: #3f509e;
+  color: #16765f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -900,14 +900,14 @@ onMounted(loadUsers)
 
 .client-card.is-expanded .expand-chevron-btn {
   transform: rotate(180deg);
-  background-color: #3f509e;
+  background-color: #16765f;
   color: white;
-  border-color: #3f509e;
+  border-color: #16765f;
 }
 
 .client-details-dropdown {
   background-color: #fafbfc;
-  border-top: 1px solid #eae8f5;
+  border-top: 1px solid #dfede6;
 }
 
 .dropdown-inner {
@@ -924,7 +924,7 @@ onMounted(loadUsers)
 .section-subtitle {
   margin: 0;
   font-size: 1.15rem;
-  color: #151875;
+  color: #17443a;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -934,23 +934,23 @@ onMounted(loadUsers)
 .no-orders-state {
   text-align: center;
   padding: 3rem 1rem;
-  color: #8a8fb9;
+  color: #637a70;
   background: #ffffff;
   border-radius: 12px;
-  border: 1px dashed #cfd4ed;
+  border: 1px dashed #cbdcd2;
 }
 
 .empty-icon-circle {
   width: 64px;
   height: 64px;
-  background: #f0f2f8;
+  background: #f1f6f3;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1rem auto;
   font-size: 1.8rem;
-  color: #a4adc6;
+  color: #a6b6ad;
 }
 
 .modern-orders-timeline {
@@ -962,8 +962,8 @@ onMounted(loadUsers)
 .modern-order-card {
   background: #ffffff;
   border-radius: 14px;
-  border: 1px solid #eef0f7;
-  box-shadow: 0 2px 8px rgba(21, 24, 117, 0.03);
+  border: 1px solid #f1f7f3;
+  box-shadow: 0 2px 8px rgba(23, 68, 58, 0.03);
   overflow: hidden;
 }
 
@@ -983,12 +983,12 @@ onMounted(loadUsers)
 
 .mo-id {
   font-weight: 800;
-  color: #151875;
+  color: #17443a;
   font-size: 1.1rem;
 }
 
 .mo-date {
-  color: #8a8fb9;
+  color: #637a70;
   font-size: 0.9rem;
   font-weight: 500;
   display: flex;
@@ -1038,9 +1038,9 @@ onMounted(loadUsers)
 
 .mo-tag {
   font-size: 0.85rem;
-  color: #4a405c;
+  color: #4a5d54;
   background: #ffffff;
-  border: 1px solid #e4e6f1;
+  border: 1px solid #e0e9e4;
   padding: 6px 12px;
   border-radius: 8px;
   display: flex;
@@ -1049,13 +1049,13 @@ onMounted(loadUsers)
   font-weight: 500;
 }
 .mo-tag i {
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .updater-group {
   display: flex;
   background: #ffffff;
-  border: 1px solid #e4e6f1;
+  border: 1px solid #e0e9e4;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
@@ -1066,7 +1066,7 @@ onMounted(loadUsers)
   background: transparent;
   padding: 8px 12px;
   font-size: 0.85rem;
-  color: #4a405c;
+  color: #4a5d54;
   font-weight: 600;
   outline: none;
   cursor: pointer;
@@ -1075,21 +1075,21 @@ onMounted(loadUsers)
 .updater-btn {
   background: #f4f5fa;
   border: none;
-  border-left: 1px solid #e4e6f1;
+  border-left: 1px solid #e0e9e4;
   padding: 0 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #3f509e;
+  color: #16765f;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .updater-btn:hover {
-  background: #eef0f7;
-  color: #151875;
+  background: #f1f7f3;
+  color: #17443a;
 }
 .updater-btn:active {
-  background: #e4e6f1;
+  background: #e0e9e4;
 }
 
 .modern-products-list {
@@ -1117,7 +1117,7 @@ onMounted(loadUsers)
   width: 40px;
   height: 40px;
   background: #f4f5fa;
-  color: #a4adc6;
+  color: #a6b6ad;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -1126,26 +1126,26 @@ onMounted(loadUsers)
 
 .mo-prod-name {
   font-weight: 600;
-  color: #151875;
+  color: #17443a;
   font-size: 0.95rem;
   margin-bottom: 2px;
 }
 
 .mo-prod-id {
   font-size: 0.75rem;
-  color: #8a8fb9;
+  color: #637a70;
 }
 
 .mo-prod-calc {
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #4a405c;
+  color: #4a5d54;
 }
 
 .mo-prod-qty {
-  background: #f0f2f8;
-  color: #3f509e;
+  background: #f1f6f3;
+  color: #16765f;
   font-weight: 700;
   font-size: 0.8rem;
   padding: 4px 8px;
@@ -1154,18 +1154,18 @@ onMounted(loadUsers)
 
 .mo-prod-price {
   font-size: 0.9rem;
-  color: #6c7293;
+  color: #637a70;
 }
 
 .mo-prod-total {
   text-align: right;
   font-weight: 700;
-  color: #151875;
+  color: #17443a;
   font-size: 0.95rem;
 }
 
 .modern-order-footer {
-  background: #fbfbfe;
+  background: #f8fcfa;
   padding: 1.25rem 1.5rem;
   border-top: 1px solid #f4f5fa;
   display: flex;
@@ -1176,7 +1176,7 @@ onMounted(loadUsers)
 
 .mo-total-label {
   font-size: 0.9rem;
-  color: #6c7293;
+  color: #637a70;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1208,10 +1208,10 @@ onMounted(loadUsers)
 .empty-state {
   padding: 4rem 2rem;
   text-align: center;
-  color: #8a8fb9;
+  color: #637a70;
   background-color: #ffffff;
   border-radius: 16px;
-  border: 1px solid #eae8f5;
+  border: 1px solid #dfede6;
   display: flex;
   flex-direction: column;
   align-items: center;

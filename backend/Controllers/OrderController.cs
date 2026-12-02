@@ -320,7 +320,7 @@ public class OrderController(AppDbContext context, IConfiguration configuration)
 
     private async Task SendOrderConfirmationEmailAsync(Zamowienie order, string toEmail, bool isBankTransfer)
     {
-        var subject = $"Order #{order.IdZamowienia} confirmation - Kotika Store";
+        var subject = $"Order #{order.IdZamowienia} confirmation - Planszarnia Store";
 
         var itemsHtml = string.Join("", order.PozycjaZamowienia.Select(p =>
             $@"<tr>
@@ -380,7 +380,7 @@ public class OrderController(AppDbContext context, IConfiguration configuration)
                     {bankTransferHtml}
 
                     <div style='margin-top: 35px; padding-top: 15px; border-top: 1px solid #eae8f5; text-align: center; color: #a0a4c0; font-size: 12px;'>
-                        This message was generated automatically by Kotika Store.<br>
+                        This message was generated automatically by Planszarnia Store.<br>
                         If you have any questions, please contact us by replying to this email.
                     </div>
                 </div>
@@ -410,7 +410,7 @@ public class OrderController(AppDbContext context, IConfiguration configuration)
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(smtpUser, "Kotika Store"),
+                From = new MailAddress(smtpUser, "Planszarnia Store"),
                 Subject = subject,
                 Body = messageBody,
                 IsBodyHtml = true,
